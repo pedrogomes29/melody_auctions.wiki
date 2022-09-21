@@ -1,6 +1,6 @@
 # Home
 
-## Product name (e.g. MediaLibrary)
+## Bid Up
 
 > Project vision.
 
