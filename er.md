@@ -29,23 +29,39 @@
 > User stories organized by actor.  
 > For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended pattern).
 
-#### 2.1. Actor 1
+### 2.1. Visitor
+|Identifier|Name|Priority|Description|
+|--- | --- | --- | --- |
+| US01|  Sign-in | high | As a Visitor, I want to authenticate into the system, so that I can access privileged information
+| US02|  Sign-up| high |As a Visitor, I want to register myself into the system, so that I can authenticate myself into the system
+| US03|  OAuth API Sign-up | low | As a Visitor, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform
+| US04|  OAuth API Sign-in | low | As a Visitor, I want to sign-in through my Google account, so that I can authenticate myself into the system
 
-#### 2.2. Actor 2
 
-#### 2.N. Actor n
+### 2.2. User
+|Identifier|Name|Priority|Description|
+|--- | --- | --- | --- |
+| US101|  View Active Auctions  | high | As a User, I want to view active auctions, so that I can see if there's any in which I want to participate or just for entertainment
+| US102|  View User Profiles| high |As a User, I want to see view user profiles, so that I can see the trustability of others and see who's bidding in what
+| US103| Browse Auctions by Category | high | As a User, I want to browse auctions by category, so that I can only see the specific group of items that interest me
+| US104|  Search Auctions| high | As a User, I want to search auctions, so that I look for only a very restrained group of items or even only a specific item. 
+| US105|  Browse Auctions by price range| low | As a User, I want to search items by price range, so that I can see the cheapest (hence more attractive) items first
+| US106|  Order by current bidding price| low | As a User, I want to order auctions by current bidding price, so that I can organize items to see the ones that interest me most first.
+| US107|  Order by auction owner rating | low | As a User, I want to order auctions by auction owner rating, so that I can see the most trustable auctions first.
+
+### 2.3. Authenticated User
+|Identifier|Name|Priority|Description|
+|--- | --- | --- | --- |
+| US101|  Create Auction  | high | As a User, I want to create auctions, so that
+| US102|  Follow Auction| high |As a User, I want to follow an auction, so that
+| US103| View Followed Auctions| high | As a User, I want to view followed auctions, so that
+| US104| View My Bidding History| high | As a User, I want to view the auctions in which I have bid, so that 
+| US105|  View My Auctions | high | As a User, I want to view my auctions, so that
+| US106| Add Credit to Account| high | As a User, I want to add credit to my account, so that 
+| US107| Bid on Auction| high | As a User, I want to bid on an auction, so that 
 
 
-### 3. Supplementary Requirements
 
-> Section including business rules, technical requirements, and restrictions.  
-> For each subsection, a table containing identifiers, names, and descriptions for each requirement.
-
-#### 3.1. Business rules
-
-#### 3.2. Technical requirements
-
-#### 3.3. Restrictions
 
 
 ---
