@@ -29,7 +29,7 @@
 > User stories organized by actor.  
 > For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended pattern).
 
-### 2.1. Visitor
+### 2.0. Visitor
 |Identifier|Name|Priority|Description|
 |--- | --- | --- | --- |
 | US01|  Sign-in | high | As a Visitor, I want to authenticate into the system, so that I can access privileged information
@@ -38,7 +38,7 @@
 | US04|  OAuth API Sign-in | low | As a Visitor, I want to sign-in through my Google account, so that I can authenticate myself into the system
 
 
-### 2.2. User
+### 2.1. User
 |Identifier|Name|Priority|Description|
 |--- | --- | --- | --- |
 | US101|  View Active Auctions  | high | As a User, I want to view active auctions, so that I can see if there's any in which I want to participate or just for entertainment
@@ -49,19 +49,27 @@
 | US106|  Order by current bidding price| low | As a User, I want to order auctions by current bidding price, so that I can organize items to see the ones that interest me most first.
 | US107|  Order by auction owner rating | low | As a User, I want to order auctions by auction owner rating, so that I can see the most trustable auctions first.
 
-### 2.3. Authenticated User
+### 2.2. Authenticated User
 |Identifier|Name|Priority|Description|
 |--- | --- | --- | --- |
-| US101|  Create Auction  | high | As a User, I want to create auctions, so that
-| US102|  Follow Auction| high |As a User, I want to follow an auction, so that
-| US103| View Followed Auctions| high | As a User, I want to view followed auctions, so that
-| US104| View My Bidding History| high | As a User, I want to view the auctions in which I have bid, so that 
-| US105|  View My Auctions | high | As a User, I want to view my auctions, so that
-| US106| Add Credit to Account| high | As a User, I want to add credit to my account, so that 
-| US107| Bid on Auction| high | As a User, I want to bid on an auction, so that 
+| US201|  Create Auction  | high | As a User, I want to create auctions, so that
+| US202|  Follow Auction| high |As a User, I want to follow an auction, so that
+| US203| View Followed Auctions| high | As a User, I want to view followed auctions, so that
+| US204| View My Bidding History| high | As a User, I want to view the auctions in which I have bid, so that 
+| US205|  View My Auctions | high | As a User, I want to view my auctions, so that
+| US206| Add Credit to Account| high | As a User, I want to add credit to my account, so that 
+| US207| Bid on Auction| high | As a User, I want to bid on an auction, so that 
 
+### 3. Supplementary Requirements
 
+> Section including business rules, technical requirements, and restrictions.  
+> For each subsection, a table containing identifiers, names, and descriptions for each requirement.
 
+#### 3.1. Business rules
+
+#### 3.2. Technical requirements
+
+#### 3.3. Restrictions
 
 
 ---
