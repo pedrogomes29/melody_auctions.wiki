@@ -2,12 +2,14 @@
 
 > Project vision.
 
-## A1: Project Name
+## A1: MelodyAuctions
 
-> Goals, business context and environment.  
-> Motivation.  
-> Main features.  
-> User profiles.
+> MelodyAuctions is being developed by a small group of FEUP students, as a product targeted at individuals who desire to purchase or auction musical instruments, those are the stakeholders of our product, and we seek to satisfy most of their needs.
+> The project's main goal is the development of a web-based auctioning system focused on musical instruments and/or their accessories. This is a way for musicians and music enthusiasts to auction and bid in their dream instruments' auction, who may hold a lot of financial value. There will be a team of administrators, which will ensure the management of the system.
+> The system allows its authenticated users to auction their musical instruments and it also allows an authenticated user to bid in any auction.
+ Users will also be allowed to search any musical instrument either by their name, category, the name of its manufactor, its auction date, and its auction starting bid price. Users will also be allowed to search any musical instrument either by their name, category, the name of its manufactor, its auction date, and its auction starting bid price.
+> Users will have different permissions. Those include adminsitrators, which will possess complete access and modification features, they may delete an auction, and ban users. Registered users, who have the privileges mentioned below (create auctions and bid in an auction), they will be able to modify their profiles with their basic information and their profile picture, and they also will be able to rate the auctioneers either by creating a review, with a score assigned to it. Last but not least, there will also be non authenticated users that will be able to see on going auctions and also search for them.
+> One of our goals is to provide a platform with an adaptive design, providing an easy navigation to anyone who's interested in musical instruments.
 
 
 ---
@@ -80,7 +82,7 @@
 ## Revision history
 
 Changes made to the first submission:
-1. Item 1
+1. ...
 1. ...
 
 ***
