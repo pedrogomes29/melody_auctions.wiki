@@ -34,6 +34,7 @@
 | Notifications | System responsible to alert user to new bids on the auctions that the user is participating or owns, the cancellation , winning, end or near ending of an auction that the user is participating or owns |
 | Administrator | Authenticated user that is responsible for the moderation of the auctions and the management of users |
 | OAuth API | External OAuth API that can be used to sign-up or sign-in to the system |
+|PayPal REST API|External PayPal REST API that can be used to deposit credits in your acount through PayPal|
 
 Table 1: MelodyAuctions actors description 
 
