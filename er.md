@@ -34,6 +34,7 @@
 | Notifications | System responsible to alert user to new bids on the auctions that the user is participating or owns, the cancellation , winning, end or near ending of an auction that the user is participating or owns |
 | Administrator | Authenticated user that is responsible for the moderation of the auctions and the management of users |
 | OAuth API | External OAuth API that can be used to sign-up or sign-in to the system |
+|PayPal REST API|External PayPal REST API that can be used to deposit credits in your acount through PayPal|
 
 Table 1: MelodyAuctions actors description 
 
@@ -127,16 +128,16 @@ Table 2: Business rules
 ### 3.2.  Technical requirements
 |Identifier|Name|Description|
 |--- | --- | --- |
-|TR01 |Availability|The system must be available 99 percent of the time in each 24-hour period
-|TR02 |Accessibility|The system must ensure that everyone can access the pages, regardless of whether they have any handicap or not, or the web browser they use
-|TR03 |Usability|The system should be simple and easy to use.The MelodyAuctions system is designed to be used by all types of consumers, or without technical experience, so a very good usability is a critical requirement.
-|TR04 |Performance|  The system should have response times shorter than 5s to ensure the user's attention
-|TR05 |Web application|The system should be implemented as a web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP). It is critical that the MelodyAuctions system is easily accessible from anywhere without the need to install specific applications or software, adopting standard web technologies.
-|TR06 |Portability|  The server-side system should work across multiple platforms (Linux, Mac OS, etc.).The MelodyAuctions system is destined for personal use. To make it easily available to a large user base, it should be platform-independent.
-|TR07 |Database|The PostgreSQL  database management system must be used, with a version of 11 or higher.
-|TR08 |Security|  The system shall protect information from unauthorised access through the use of an authentication and verification system
-|TR09 |Robustness|	The system must be prepared to handle and continue operating when runtime errors occur
-|TR10 |Scalability|The system must be prepared to deal with the growth in the number of users and their actions
+|TR01 |Availability|**The system must be available during 99% of the day. It's important that users know that they can access the system anytime of the day.**
+|TR02 |Accessibility|The system should make sure that any user is able to access it, regardless if they have handicap or not.
+|TR03 |Usability|**The system should be simple and easy to use. MelodyAuctions is designed to be an easy navigation auctioning system that provides easy accessibility to all its users.**
+|TR04 |Performance|  **The system must ensure short response times so it doesn't bore the users. It's important that operations run as smoothly as possible i.e When a user bids higher than the current bid, everyone must see it immediately.**
+|TR05 |Web application|The system should be implemented as a web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP).
+|TR06 |Portability|  The back-end part of the system should work through different platforms (Linux, Mac etc.).
+|TR07 |Database| The PostgreSQL  database management system must be used, with a version of 11 or higher.
+|TR08 |Security| The system must possess an authentication system so that confidential information doesn't fall on the unauthenticated users hands.
+|TR09 |Robustness| The system must expect and prepare for runtime errors, and handle them.
+|TR10 |Scalability|The system must prepare itself for an exponential growth in the number of users.
 |TR11 |Ethics|The system must respect the ethical principles in software development (for example, personal user details, or usage data, should not be collected nor shared without full acknowledgement and authorization from its owner)
 
 ### 3.3. Restrictions
