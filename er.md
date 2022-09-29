@@ -1,6 +1,6 @@
 # ER: Requirements Specification Component
 
-> Project vision.
+> The future of online auctions. From music lovers to musicians. Bid and Auction your favorite musical instruments.<br>
 
 ## A1: MelodyAuctions
 
