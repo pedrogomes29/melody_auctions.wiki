@@ -72,6 +72,17 @@ Table 1: MelodyAuctions actors description
 | US206 | Add Credit to Account | high | As a User, I want to add credit to my account, so that |
 | US207 | Bid on Auction | high | As a User, I want to bid on an auction, so that |
 
+### Adminstator
+|Identifier|Name|Priority|Description|
+|--- | --- | --- | --- |
+| US601|  Manage Auction  | high | As an Adminstator, I want to manage auctions , so that I can edit inappropriate information
+| US602|  Cancel Auction| high | As an Adminstator, I want to cancel auctions, so that I can remove fradulent auctions
+| US611| Manage Auction Reports| medium | As an Adminstator, I want to manage auction reports, so that I can see the most suspicious auctions
+| US612| Manage Categories| medium | As an Adminstator, I want to manage categories, so that I can keep the different categories relevant and up to date
+
+
+
+
 ### 3. Supplementary Requirements
 
 > Section including business rules, technical requirements, and restrictions.\
