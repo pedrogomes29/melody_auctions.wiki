@@ -2,12 +2,13 @@
 
 > Project vision.
 
-## A1: Project Name
+## A1: MelodyAuctions
 
-> Goals, business context and environment.  
-> Motivation.  
-> Main features.  
-> User profiles.
+> MelodyAuctions is being developed by a small group of FEUP students, as a product targeted at individuals who desire to purchase or auction musical instruments, those are the stakeholders of our product, and we seek to satisfy most of their needs.<br>
+> The project's main goal is the development of a web-based auctioning system focused on musical instruments and/or their accessories. This is a way for musicians and music enthusiasts to auction and bid in their dream instruments' auction, who may hold a lot of financial value. There will be a team of administrators, which will ensure the management of the system.<br>
+> The system allows its authenticated users to auction their musical instruments and it also allows an authenticated user to bid in any auction. Users will also be allowed to search any musical instrument either by their name, category, the name of its manufactor, its auction date, and its auction starting bid price. Users will also be allowed to search any musical instrument either by their name, category, the name of its manufactor, its auction date, and its auction starting bid price.<br>
+> Users will have different permissions. Those include adminsitrators, which will possess complete access and modification features, they may delete an auction, and ban users. Registered users, who have the privileges mentioned below (create auctions and bid in an auction), they will be able to modify their profiles with their basic information and their profile picture, and they also will be able to rate the auctioneers either by creating a review, with a score assigned to it. Last but not least, there will also be non authenticated users that will be able to see on going auctions and also search for them.<br>
+> One of our goals is to provide a platform with an adaptive design, providing an easy navigation to anyone who's interested in musical instruments.
 
 
 ---
@@ -29,36 +30,12 @@
 > User stories organized by actor.  
 > For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended pattern).
 
-### 2.0. Visitor
-|Identifier|Name|Priority|Description|
-|--- | --- | --- | --- |
-| US01|  Sign-in | high | As a Visitor, I want to authenticate into the system, so that I can access privileged information
-| US02|  Sign-up| high |As a Visitor, I want to register myself into the system, so that I can authenticate myself into the system
-| US03|  OAuth API Sign-up | low | As a Visitor, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform
-| US04|  OAuth API Sign-in | low | As a Visitor, I want to sign-in through my Google account, so that I can authenticate myself into the system
+#### 2.1. Actor 1
 
+#### 2.2. Actor 2
 
-### 2.1. User
-|Identifier|Name|Priority|Description|
-|--- | --- | --- | --- |
-| US101|  View Active Auctions  | high | As a User, I want to view active auctions, so that I can see if there's any in which I want to participate or just for entertainment
-| US102|  View User Profiles| high |As a User, I want to see view user profiles, so that I can see the trustability of others and see who's bidding in what
-| US103| Browse Auctions by Category | high | As a User, I want to browse auctions by category, so that I can only see the specific group of items that interest me
-| US104|  Search Auctions| high | As a User, I want to search auctions, so that I look for only a very restrained group of items or even only a specific item. 
-| US105|  Browse Auctions by price range| low | As a User, I want to search items by price range, so that I can see the cheapest (hence more attractive) items first
-| US106|  Order by current bidding price| low | As a User, I want to order auctions by current bidding price, so that I can organize items to see the ones that interest me most first.
-| US107|  Order by auction owner rating | low | As a User, I want to order auctions by auction owner rating, so that I can see the most trustable auctions first.
+#### 2.N. Actor n
 
-### 2.2. Authenticated User
-|Identifier|Name|Priority|Description|
-|--- | --- | --- | --- |
-| US201|  Create Auction  | high | As a User, I want to create auctions, so that
-| US202|  Follow Auction| high |As a User, I want to follow an auction, so that
-| US203| View Followed Auctions| high | As a User, I want to view followed auctions, so that
-| US204| View My Bidding History| high | As a User, I want to view the auctions in which I have bid, so that 
-| US205|  View My Auctions | high | As a User, I want to view my auctions, so that
-| US206| Add Credit to Account| high | As a User, I want to add credit to my account, so that 
-| US207| Bid on Auction| high | As a User, I want to bid on an auction, so that 
 
 ### 3. Supplementary Requirements
 
@@ -104,12 +81,13 @@
 ## Revision history
 
 Changes made to the first submission:
-1. Item 1
+1. ...
 1. ...
 
 ***
-GROUP21gg, DD/MM/2021
+GROUP2111, 28/09/2022
 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+* Afonso Baldo, up202004598@edu.fe.up.pt
+* João Reis, up202007227@edu.fe.up.pt
+* Pedro Gomes, up202006322@edu.fe.up.pt
+* Rui Pires, up202008252@edu.fe.up.pt
