@@ -90,6 +90,16 @@ Table 1: MelodyAuctions actors description
 
 #### 3.1. Business rules
 
+|**Identifier**|**Name**|**Description**|
+|---|---|---|
+|BR101|Administrator Rule|Administrators cannot create or participate in auctions|
+|BR102|Auction Cancelation|Auctions can only be canceled if there are no bids|
+|BR103|User Bids|Users cannot bid if they have the current highest bid|
+|BR104|Extended Auction|Auctions that have a bid in their last 15 minutes are extended another 30 minutes|
+|BR105|User Credit|Users cannot bid if the amount exceeds the user balance|
+
+Table 2: Business rules
+
 #### 3.2. Technical requirements
 
 #### 3.3. Restrictions
