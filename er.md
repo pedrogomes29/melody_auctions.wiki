@@ -62,15 +62,18 @@ Table 1: MelodyAuctions actors description
 | US123 | Order by auction owner rating | low | As a User, I want to order auctions by auction owner rating, so that I can see the most trustable auctions first. |
 
 ### 2.2. Authenticated User
-| Identifier | Name | Priority | Description |
-|------------|------|----------|-------------|
-| US201 | Create Auction | high | As a User, I want to create auctions, so that |
-| US202 | Follow Auction | high | As a User, I want to follow an auction, so that |
-| US203 | View Followed Auctions | high | As a User, I want to view followed auctions, so that |
-| US204 | View My Bidding History | high | As a User, I want to view the auctions in which I have bid, so that |
-| US205 | View My Auctions | high | As a User, I want to view my auctions, so that |
-| US206 | Add Credit to Account | high | As a User, I want to add credit to my account, so that |
-| US207 | Bid on Auction | high | As a User, I want to bid on an auction, so that |
+|Identifier|Name|Priority|Description|
+|--- | --- | --- | --- |
+| US201|  Create Auction  | high | As a User, I want to create auctions, so that others can see the instrument I'm auctioning and  bid on it
+| US202|  Follow Auction | high | As a User, I want to follow an auction, so that I can group my favorite auctions
+| US203| View Followed Auctions| high | As a User, I want to view followed auctions, so that I can keep track of my favorite auctions
+| US204| View My Bidding History| high | As a User, I want to view the auctions in which I have bid, so that I can reflect on my past bids and I don't have to remember them
+| US205|  View My Auctions | high | As a User, I want to view my auctions, so that I can see who is biding on them or if they need to be updated
+| US206| Add Credit to Account| high | As a User, I want to add credit to my account, so that I have funds to bid on auctions 
+| US207| Bid on Auction| high | As a User, I want to bid on an auction, so that I can participate on auctions and buy items
+| US208| Log out |high| As an authenticated user, I want to log out, so that my session ends and I can continue browsing anonymously
+| US211| Report auction | medium | As a User, I want to report an auction, so that I can notify administrators about suspicious auctions
+| US221| Use paypal as payment method| low | As a User, I want to be able to use paypal as a payment method, so that I don't have to give all my credit/debit card information
 
 ### 2.3 Bidder
 |Identifier|Name|Priority|Description|
