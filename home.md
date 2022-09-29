@@ -2,7 +2,7 @@
 
 ## Product name (e.g. MediaLibrary)
 
-> Project vision.
+> The future of online auctions. From music lovers to musicians. Bid and Auction your favorite musical instruments.
 
 ## Project Components 
 - [ER: Requirements Specification](/er) 
