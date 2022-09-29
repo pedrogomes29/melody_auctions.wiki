@@ -1,6 +1,6 @@
 # Home
 
-## Product name (e.g. MediaLibrary)
+## MelodyAuctions
 
 > The future of online auctions. From music lovers to musicians. Bid and Auction your favorite musical instruments.
 
