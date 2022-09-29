@@ -6,8 +6,8 @@
 
 > MelodyAuctions is being developed by a small group of FEUP students, as a product targeted at individuals who desire to purchase or auction musical instruments, those are the stakeholders of our product, and we seek to satisfy most of their needs.\
 > The project's main goal is the development of a web-based auctioning system focused on musical instruments and/or their accessories. This is a way for musicians and music enthusiasts to auction and bid in their dream instruments' auction, who may hold a lot of financial value. There will be a team of administrators, which will ensure the management of the system.\
-> The system allows its authenticated users to auction their musical instruments and it also allows an authenticated user to bid in any auction. Users will also be allowed to search any musical instrument either by their name, category, the name of its manufactor, its auction date, and its auction starting bid price.\
-> Users will have different permissions. Those include adminsitrators, which will possess complete access and modification features, they may delete an auction, and ban users. Registered users, who have the privileges mentioned below (create auctions and bid in an auction), they will be able to modify their profiles with their basic information and their profile picture, and they also will be able to rate the auctioneers either by creating a review, with a score assigned to it. Last but not least, there will also be non authenticated users that will be able to see on going auctions and also search for them.\
+> The system allows its authenticated users to auction their musical instruments and it also allows an authenticated user to bid in any auction. Users will also be allowed to search any musical instrument either by their name, category, the name of its manufacturer, its auction date, and its auction starting bid price.\
+> Users will have different permissions. Those include administrators, which will possess complete access and modification features, they may delete an auction, and ban users. Registered users, either by Google or by manual registering themselves, who have the privileges mentioned below (create auctions and bid in an auction), they will be able to modify their profiles with their basic information and their profile picture, and they also will be able to rate the auctioneers either by creating a review, with a score assigned to it. In order for the users to be able to bid they'll have to deposit balance to their account using Paypal. Last but not least, there will also be non authenticated users that will be able to see on going auctions and also search for them.\
 > One of our goals is to provide a platform with an adaptive design, providing an easy navigation to anyone who's interested in musical instruments.
 
 > 
@@ -34,7 +34,6 @@
 | Notifications | System responsible to alert user to new bids on the auctions that the user is participating or owns, the cancellation , winning, end or near ending of an auction that the user is participating or owns |
 | Administrator | Authenticated user that is responsible for the moderation of the auctions and the management of users |
 | OAuth API | External OAuth API that can be used to sign-up or sign-in to the system |
-|PayPal REST API|External PayPal REST API that can be used to deposit credits in your acount through PayPal|
 
 Table 1: MelodyAuctions actors description 
 
