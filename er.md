@@ -72,6 +72,19 @@ Table 1: MelodyAuctions actors description
 | US206 | Add Credit to Account | high | As a User, I want to add credit to my account, so that |
 | US207 | Bid on Auction | high | As a User, I want to bid on an auction, so that |
 
+### 2.3 Bidder
+|Identifier|Name|Priority|Description|
+|--- | --- | --- | --- |
+| US.301|  Rate Seller | medium | As a Bidder, I want to rate a seller, so that other bidders can see my satisfaction/dissatisfaction.
+| US.302|  View Auction Bidding History| high |As a Bidder, I want to view an auction bidding history so that I can keep track of the increase in the bidding values
+
+### 2.4 Auction Owner
+|Identifier|Name|Priority|Description|
+|--- | --- | --- | --- |
+| US.401|  Edit Auction | high | As an Auction Owner, I want to edit an auction, so that I can change its details.
+| US.402|  Manage Auction Status| high |As an Auction Owner, I want to manage an Auction status so that I can open it earlier than what i previously planned 
+| US.403|  Cancel Auction| high |As an Auction Owner, I want to cancel an auction so that I have a way of changing my mind if I desire.
+
 ### 2.6 Adminstator
 |Identifier|Name|Priority|Description|
 |--- | --- | --- | --- |
