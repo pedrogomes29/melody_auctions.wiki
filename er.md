@@ -20,7 +20,7 @@
 
 > For the **MelodyAuctions** system, the actor are represented in Figure 1 and described in Table 1 .
 
-![Actors](uploads/6bf5b104df29e9b25e24d63ba10c9081/Actors.png)
+![Actors](uploads/cb146e2c7c14dc290b56957c855858cf/Actors.png)
 
 > Figure 1: MelodyAuctions actors
 
