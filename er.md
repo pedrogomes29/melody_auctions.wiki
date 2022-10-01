@@ -152,6 +152,7 @@
 |Identifier|Name|Description|
 |--- | --- | --- |
 |C01 |Deadline|  The system should be ready to be used at the beginning of January
+|C02 |Development|  The system should be implemented using the languages and software proposed and provided by the professors of the curricular unity.
 ---
 
 ## A3: Information Architecture
