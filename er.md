@@ -61,6 +61,7 @@ Table 1: MelodyAuctions actors description
 | US121 | Browse Auctions by price range | low | As a User, I want to search items by price range, so that I can see the cheapest (hence more attractive) items first |
 | US122 | Order by current bidding price | low | As a User, I want to order auctions by current bidding price, so that I can organize items to see the ones that interest me most first. |
 | US123 | Order by auction owner rating | low | As a User, I want to order auctions by auction owner rating, so that I can see the most trustable auctions first. |
+|US.124| FAQ|low|As a User, I want to see a list of frequently asked questions so that I can clarify my doubts about how to use the website.
 
 ### 2.2. Authenticated User
 |Identifier|Name|Priority|Description|
@@ -73,8 +74,10 @@ Table 1: MelodyAuctions actors description
 | US206| Add Credit to Account| high | As an Authenticated User, I want to add credit to my account, so that I have funds to bid on auctions 
 | US207| Bid on Auction| high | As an Authenticated User, I want to bid on an auction, so that I can participate on auctions and buy items
 | US208| Log out |high| As an Authenticated User, I want to log out, so that my session ends and I can continue browsing anonymously
+|US.209|Edit Profile|high| As an Authenticated User, I want to be able to edit information about my profile so that my profile is always up to date.
 | US211| Report auction | medium | As an Authenticated User, I want to report an auction, so that I can notify administrators about suspicious auctions
-| US221| Use paypal as payment method| low | As a User, I want to be able to use paypal as a payment method, so that I don't have to give all my credit/debit card information
+| US221| Use paypal as payment method| low | As an Authenticated  User, I want to be able to use paypal as a payment method, so that I don't have to give all my credit/debit card information
+| US222|  LiveChat  | low | As an Authenticated User, I want to be able to send and receive messages from other users interested in a certain auction so that I can interact with them.
 
 ### 2.3 Bidder
 |Identifier|Name|Priority|Description|
