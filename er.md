@@ -92,11 +92,11 @@ Table 1: MelodyAuctions actors description
 ### 2.5 Notifications
 |Identifier|Name|Priority|Description|
 |--- | --- | --- | --- |
-| US.501|  New Bid on Owned or Participating Auction  | high | As a User, I want to be notified when someone bids on my auctions or on an auction I have bid on before so that I can know if someone bid without having to check it every time
-| US.502|  Owned or Participating Auction Ending| high |As a User, I want to be notified when auctions I owned or participated in are ending so that I can make the last bid or have the reminder that my auction is ending.
-| US.503| Owned or Participating Auction Ended| high | As a User, I want to be notified when auctions I owned or participated in end so that I can see who won the auction.
-| US.504| Owned or Followed Auction Canceled| high | As a User, I want to be notified when auctions I owned or followed are canceled so that I can be informed preventively.
-| US.505|  Owned or Participating Auction Winner | high | As a User, I want to be notified about the winner of auctions I owned or participated in so that I can deliver them the prize or know if I won the auction.
+| US.501|  New Bid on Owned or Participating Auction  | high | As a Notification, I want to notify a user when someone bids on their auctions or on an auction they have bid on before so that they can know if someone bid on those auctions without having to check it every time.
+| US.502|  Owned or Participating Auction Ending| high |As a Notification , I want to notify a user when auctions they owned or participated in are ending so that they can make the last bid or have the reminder that my auction is ending.
+| US.503| Owned or Participating Auction Ended| high | As a Notification, I want to notify users when auctions they owned or participated in end so that they can see who won the auction.
+| US.504| Owned or Followed Auction Canceled| high | As a Notification, I want to notify users when auctions they owned or followed are canceled so that they can be informed preventively.
+| US.505|  Owned or Participating Auction Winner | high | As a Notification, I want to notify a user about the winner of the auctions they owned or participated in so that they can deliver them the prize or know if they won the auction.
 
 
 ### 2.6 Adminstator
