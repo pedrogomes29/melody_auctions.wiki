@@ -33,7 +33,6 @@
 | OAuth API | External OAuth API that can be used to sign-up or sign-in to the system |
 |PayPal REST API|External PayPal REST API that can be used to deposit credits in your acount through PayPal|
 
-Table 1: MelodyAuctions actors description 
 
 ### 2. User Stories
 
@@ -75,6 +74,8 @@ Table 1: MelodyAuctions actors description
 | US207| Bid on Auction| high | As an Authenticated User, I want to bid on an auction, so that I can participate on auctions and buy items
 | US208| Log out |high| As an Authenticated User, I want to log out, so that my session ends and I can continue browsing anonymously
 |US.209|Edit Profile|high| As an Authenticated User, I want to be able to edit information about my profile so that my profile is always up to date.
+|US.2010| Delete my Profile|high|As an Authenticated  User, I want to be able to delete my profile so that my data is deleted website database.
+|US.2011| View my Profile|high|As an Authenticated  User, I want to be able to view my profile so that I can see how others users see my profile.
 | US211| Report auction | medium | As an Authenticated User, I want to report an auction, so that I can notify administrators about suspicious auctions
 | US221| Use paypal as payment method| low | As an Authenticated  User, I want to be able to use paypal as a payment method, so that I don't have to give all my credit/debit card information
 | US222|  LiveChat  | low | As an Authenticated User, I want to be able to send and receive messages from other users interested in a certain auction so that I can interact with them.
@@ -131,9 +132,6 @@ Table 1: MelodyAuctions actors description
 |BR109|Auction date|The auction's start date must be before it's ending date|
 |BR110|Bid date|A bid's date has to be after it's previous bid's date. All bids' dates must be between their corresponding auction's start and end date|
 |BR111|Minimum bid increase|The difference between one bid and it's previous has to be at least a minimum ammount chosen by the corresponding auction's owner|
-
-
-Table 2: Business rules
 
 ### 3.2.  Technical requirements
 |Identifier|Name|Description|
