@@ -9,9 +9,6 @@
 > The system allows its authenticated users to auction their musical instruments and it also allows an authenticated user to bid in any auction. Users will also be allowed to search any musical instrument either by their name, category, the name of its manufacturer, its auction date, and its auction starting bid price. Notifications will be apart of the system anytime users need to be notified on different occasions.\
 > Users will have different permissions. Those include administrators, which will possess complete access and modification features, they may delete an auction, and ban users. Registered users, either by Google or by manual registering themselves, who have the privileges mentioned below (create auctions and bid in an auction), they will be able to modify their profiles with their basic information and their profile picture, and they also will be able to rate the auctioneers either by creating a review, with a score assigned to it. In order for the users to be able to bid they'll have to deposit balance to their account using Paypal. Last but not least, there will also be non authenticated users that will be able to see on going auctions and also search for them.\
 > One of our goals is to provide a platform with an adaptive design, providing an easy navigation to anyone who's interested in musical instruments.
-
-> 
-
 ---
 
 ## A2: Actors and User stories
@@ -59,11 +56,12 @@ Table 1: MelodyAuctions actors description
 | US102 | View User Profiles | high | As a User, I want to see view user profiles, so that I can see the trustability of others and see who's bidding in what |
 | US103 | Browse Auctions by Category | high | As a User, I want to browse auctions by category, so that I can only see the specific group of items that interest me |
 | US104 | Search Auctions | high | As a User, I want to search auctions, so that I look for only a very restrained group of items or even only a specific item. |
-| US105 | Browse Auctions by price range | low | As a User, I want to search items by price range, so that I can see the cheapest (hence more attractive) items first |
-| US106 | Order by current bidding price | low | As a User, I want to order auctions by current bidding price, so that I can organize items to see the ones that interest me most first. |
-| US107 | Order by auction owner rating | low | As a User, I want to order auctions by auction owner rating, so that I can see the most trustable auctions first.
-| US108 | View the users with the most auctions.| low | As a User, I want to look at the users who have done the most auctions so that I can have a chance to interact with the most experienced users in the website.
-| US108 | View the most expensive auctions ever done| low | As a User, I want to view the most expensive auctions ever done so that I can satisfy my curiosity.
+| US105 | Search Users| high | As a User, I want to search other users' profiles, so that I can look into their info and contacts. |
+| US106 | Browse Auctions by price range | low | As a User, I want to search items by price range, so that I can see the cheapest (hence more attractive) items first |
+| US107 | Order by current bidding price | low | As a User, I want to order auctions by current bidding price, so that I can organize items to see the ones that interest me most first. |
+| US108 | Order by auction owner rating | low | As a User, I want to order auctions by auction owner rating, so that I can see the most trustable auctions first.
+| US109 | View the users with the most auctions.| low | As a User, I want to look at the users who have done the most auctions so that I can have a chance to interact with the most experienced users in the website.
+| US110 | View the most expensive auctions ever done| low | As a User, I want to view the most expensive auctions ever done so that I can satisfy my curiosity.
 
 ### 2.2. Authenticated User
 |Identifier|Name|Priority|Description|
