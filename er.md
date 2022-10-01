@@ -51,6 +51,7 @@ Table 1: MelodyAuctions actors description
 | US021 | OAuth API Sign-up | low | As a Visitor, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform |
 | US022 | OAuth API Sign-in | low | As a Visitor, I want to sign-in through my Google account, so that I can authenticate myself into the system |
 
+
 ### 2.1. User
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
@@ -58,10 +59,11 @@ Table 1: MelodyAuctions actors description
 | US102 | View User Profiles | high | As a User, I want to see view user profiles, so that I can see the trustability of others and see who's bidding in what |
 | US103 | Browse Auctions by Category | high | As a User, I want to browse auctions by category, so that I can only see the specific group of items that interest me |
 | US104 | Search Auctions | high | As a User, I want to search auctions, so that I look for only a very restrained group of items or even only a specific item. |
-| US121 | Browse Auctions by price range | low | As a User, I want to search items by price range, so that I can see the cheapest (hence more attractive) items first |
-| US122 | Order by current bidding price | low | As a User, I want to order auctions by current bidding price, so that I can organize items to see the ones that interest me most first. |
-| US123 | Order by auction owner rating | low | As a User, I want to order auctions by auction owner rating, so that I can see the most trustable auctions first. |
-|US.124| FAQ|low|As a User, I want to see a list of frequently asked questions so that I can clarify my doubts about how to use the website.
+| US105 | Browse Auctions by price range | low | As a User, I want to search items by price range, so that I can see the cheapest (hence more attractive) items first |
+| US106 | Order by current bidding price | low | As a User, I want to order auctions by current bidding price, so that I can organize items to see the ones that interest me most first. |
+| US107 | Order by auction owner rating | low | As a User, I want to order auctions by auction owner rating, so that I can see the most trustable auctions first.
+| US108 | View the users with the most auctions.| low | As a User, I want to look at the users who have done the most auctions so that I can have a chance to interact with the most experienced users in the website.
+| US108 | View the most expensive auctions ever done| low | As a User, I want to view the most expensive auctions ever done so that I can satisfy my curiosity.
 
 ### 2.2. Authenticated User
 |Identifier|Name|Priority|Description|
@@ -82,8 +84,8 @@ Table 1: MelodyAuctions actors description
 ### 2.3 Bidder
 |Identifier|Name|Priority|Description|
 |--- | --- | --- | --- |
-| US.301|  Rate Seller | medium | As a Bidder, I want to rate a seller, so that other bidders can see my satisfaction/dissatisfaction.
-| US.302|  View Auction Bidding History| high |As a Bidder, I want to view an auction bidding history so that I can keep track of the increase in the bidding values
+| US.301|  View Auction Bidding History| high |As a Bidder, I want to view an auction bidding history so that I can keep track of the increase in the bidding values
+| US.302|  Rate Seller | medium | As a Bidder, I want to rate a seller, so that other bidders can see my satisfaction/dissatisfaction.
 
 ### 2.4 Auction Owner
 |Identifier|Name|Priority|Description|
