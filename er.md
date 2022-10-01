@@ -122,6 +122,13 @@ Table 1: MelodyAuctions actors description
 |BR103|User Bids|Users cannot bid if they have the current highest bid|
 |BR104|Extended Auction|Auctions that have a bid in their last 15 minutes are extended another 30 minutes|
 |BR105|User Credit|Users cannot bid if the amount exceeds the user balance|
+|BR106|Auction owner bids|Auction owners cannot bid on their own auction|
+|BR107|Bidder rates|Bidders can only rate sellers of auctions which they won|
+|BR108|User Deletion|When users delete their account, all their personal information must be deleted but not other information relating to it (e.g., auctions which they won) |
+|BR109|Auction date|The auction's start date must be before it's ending date|
+|BR110|Bid date|A bid's date has to be after it's previous bid's date. All bids' dates must be between their corresponding auction's start and end date|
+|BR111|Minimum bid increase|The difference between one bid and it's previous has to be at least a minimum ammount chosen by the corresponding auction's owner|
+
 
 Table 2: Business rules
 
