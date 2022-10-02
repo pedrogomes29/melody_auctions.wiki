@@ -168,7 +168,13 @@
 
 #### UI08: Profile Page
 ![profile_page](uploads/9565677dbecec0bea7d7db1df0d463c5/profile_page.png)
-> Figure 4: Profile Wireframe
+> **Figure 4: Profile Wireframe**\
+1- Visual representation of the user average rating.\
+2- Button that will load more reviews of other users.\
+3- Editing the profile image will be available to the profile owner.\
+4- Editing the description will be available to the profile owner.\
+5- Editing the contacts will be available to the profile owner.\
+6- Editing the user's name will be available to the profile owner.
 
 #### UI12: List of Auctions
 ![List of Auctions](uploads/a4f15b3375188d6681c48b66d2593677/List_Auctions.png)
@@ -176,7 +182,12 @@
 
 #### UI15: Auction Page
 ![auction_page](uploads/23326ed39ce33e0290901d29754f861a/auction_page.png)
-> Figure 6: Auction Wireframe
+> **Figure 6: Auction Wireframe**\
+1- Editing the product's name will be available to the auctioneer.\
+2- Editing the product's description will be available to the auctioneer.\
+3- Editing the product's image will be available to the auctioneer by clicking on it.\
+4- Visual representation of a chat box, that uppon clicked will allow users to communicate within a singular auction.\
+5- Bid button that will be visible for every user, except for the owner of the auction.
 ---
 
 ## Revision history
