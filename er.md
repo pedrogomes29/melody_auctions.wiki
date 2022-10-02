@@ -3,6 +3,8 @@
 > The future of online auctions. From music lovers to musicians. Bid and Auction your favorite musical instruments.
 
 ## A1: MelodyAuctions
+>This artifact introduces the context and motivation of the project, and briefly describes the web information system.
+<br>
 
 > MelodyAuctions is being developed by a small group of FEUP students, as a product targeted at individuals who desire to purchase or auction musical instruments, those are the stakeholders of our product, and we seek to satisfy most of their needs.\
 > The project's main goal is the development of a web-based auctioning system focused on musical instruments and/or their accessories. This is a way for musicians and music enthusiasts to auction and bid in their dream instruments' auction, who may hold a lot of financial value. There will be a team of administrators, which will ensure the management of the system.\
@@ -12,6 +14,8 @@
 ---
 
 ## A2: Actors and User stories
+>This artifact contains the specification of the actors and their user stories. It is an agile documentation of the project requirements.
+<br>
 
 ### 1. Actors
 
@@ -148,8 +152,8 @@
 ---
 
 ## A3: Information Architecture
-
-> Brief presentation of the artefact goals.
+>This artifact previews and empirically tests the user interface of the product to be developed. It also enables quick iterations on the design of the user interface.
+<br>
 
 ### 1. Sitemap
 
