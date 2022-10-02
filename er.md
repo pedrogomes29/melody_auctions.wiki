@@ -15,8 +15,6 @@
 
 ### 1. Actors
 
-> For the **MelodyAuctions** system, the actor are represented in Figure 1 and described in Table 1 .
-
 ![Actors](uploads/cb146e2c7c14dc290b56957c855858cf/Actors.png)
 
 > Figure 1: MelodyAuctions actors
@@ -35,9 +33,6 @@
 
 
 ### 2. User Stories
-
-> User stories organized by actor.\
-> For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended pattern).
 
 ### 2.0. Visitor
 | Identifier | Name | Priority | Description |
@@ -113,9 +108,6 @@
 
 
 ### 3. Supplementary Requirements
-
-> Section including business rules, technical requirements, and restrictions.\
-> For each subsection, a table containing identifiers, names, and descriptions for each requirement.
 
 #### 3.1. Business rules
 
