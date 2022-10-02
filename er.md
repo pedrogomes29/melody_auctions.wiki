@@ -162,6 +162,7 @@
 ### 1. Sitemap
 
 ![sitemap](uploads/8f5817eb30967aaccfdbae1836826253/sitemap.png)
+> Figure 2: Sitemap
 
 ### 2. Wireframes
 
