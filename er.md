@@ -162,12 +162,15 @@
 
 ### 2. Wireframes
 
-> Wireframes for, at least, two main pages of the web application. Do not include trivial use cases.
-
 #### UIxx: Page Name
 
-#### UIxx: Page Name
+#### UI02: Auction Page 
+![auction_page](uploads/ece5b4b598c629795d893d0dcfcf1f6f/auction_page.png)
+> Figure 4: Auction Wireframe
 
+#### UI03: Profile Page 
+![profile_page](uploads/a9a0c4c83eac8ecd463bb80c0203a0f4/profile_page.png)
+> Figure 5: Profile Wireframe
 ---
 
 ## Revision history
