@@ -177,7 +177,7 @@
 6- Editing the user's name will be available to the profile owner.
 
 #### UI12: List of Auctions
-![List of Auctions](uploads/a4f15b3375188d6681c48b66d2593677/List_Auctions.png)
+![List_Auctions](uploads/0d0f71662e2fd742c1dafa6e12555248/List_Auctions.png)
 > Figure 5: List of Auctions
 
 #### UI15: Auction Page
