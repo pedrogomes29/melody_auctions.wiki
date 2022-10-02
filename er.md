@@ -161,9 +161,7 @@
 
 ### 1. Sitemap
 
-> Sitemap presenting the overall structure of the web application.\
-> Each page must be identified in the sitemap.\
-> Multiple instances of the same page (e.g. student profile in SIGARRA) are presented as page stacks.
+![sitemap](uploads/8f5817eb30967aaccfdbae1836826253/sitemap.png)
 
 ### 2. Wireframes
 
