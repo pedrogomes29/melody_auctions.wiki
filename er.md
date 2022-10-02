@@ -166,17 +166,17 @@
 ![Home](uploads/514e1a978858c94e620a9ba37a089cab/Home.png)
 > Figure 3: Home Wireframe
 
-#### UI02: Auction Page 
-![auction_page](uploads/ece5b4b598c629795d893d0dcfcf1f6f/auction_page.png)
-> Figure 4: Auction Wireframe
-
-#### UI03: Profile Page 
-![profile_page](uploads/a9a0c4c83eac8ecd463bb80c0203a0f4/profile_page.png)
-> Figure 5: Profile Wireframe
+#### UI08: Profile Page
+![profile_page](uploads/9565677dbecec0bea7d7db1df0d463c5/profile_page.png)
+> Figure 4: Profile Wireframe
 
 #### UI12: List of Auctions
 ![List of Auctions](uploads/a4f15b3375188d6681c48b66d2593677/List_Auctions.png)
-> Figure 6: List of Auctions
+> Figure 5: List of Auctions
+
+#### UI15: Auction Page
+![auction_page](uploads/23326ed39ce33e0290901d29754f861a/auction_page.png)
+> Figure 6: Auction Wireframe
 ---
 
 ## Revision history
