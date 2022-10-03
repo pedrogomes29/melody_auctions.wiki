@@ -177,7 +177,7 @@
 10- Button that will redirect to list of on Going auctions Page.\
 11- This section shows the auctions that closed recently\
 12- Redirect to Auction Details Page\
-13- Button that will redirect to list of closed auctions Page.\ 
+13- Button that will redirect to list of closed auctions Page.
 
 
 #### UI08: User Profile
@@ -188,7 +188,7 @@
 3- Editing the profile image will be available to the profile owner.\
 4- Editing the description will be available to the profile owner.\
 5- Editing the contacts will be available to the profile owner.\
-6- Editing the user's name will be available to the profile owner.\
+6- Editing the user's name will be available to the profile owner.
 
 #### UI12: List of Auctions
 ![List_Auctions](uploads/0d0f71662e2fd742c1dafa6e12555248/List_Auctions.png)
@@ -199,7 +199,7 @@
 4- Filters by bid price\
 5- Order by price, owner rating\
 6- Number of Auctions with these filters\
-7- Button that will load more auctions\
+7- Button that will load more auctions
 
 #### UI15: Auction Details
 ![auction_page](uploads/23326ed39ce33e0290901d29754f861a/auction_page.png)
