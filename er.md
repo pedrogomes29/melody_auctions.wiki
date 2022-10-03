@@ -180,7 +180,7 @@
 13-Button that will redirect to list of closed auctions Page.\ 
 
 
-#### UI08: Profile Page
+#### UI08: User Profile
 ![profile_page](uploads/9565677dbecec0bea7d7db1df0d463c5/profile_page.png)
 > **Figure 4: Profile Wireframe**\
 1- Visual representation of the user average rating.\
