@@ -41,43 +41,43 @@
 ### 2.0. Visitor
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US001 | Sign-in | high | As a Visitor, I want to authenticate into the system, so that I can access privileged information |
-| US002 | Sign-up | high | As a Visitor, I want to register myself into the system, so that I can authenticate myself into the system |
-| US021 | OAuth API Sign-up | low | As a Visitor, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform |
-| US022 | OAuth API Sign-in | low | As a Visitor, I want to sign-in through my Google account, so that I can authenticate myself into the system |
+| US.001 | Sign-in | high | As a Visitor, I want to authenticate into the system, so that I can access privileged information |
+| US.002 | Sign-up | high | As a Visitor, I want to register myself into the system, so that I can authenticate myself into the system |
+| US.021 | OAuth API Sign-up | low | As a Visitor, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform |
+| US.022 | OAuth API Sign-in | low | As a Visitor, I want to sign-in through my Google account, so that I can authenticate myself into the system |
 
 
 ### 2.1. User
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US101 | View Active Auctions | high | As a User, I want to view active auctions, so that I can see if there's any in which I want to participate or just for entertainment |
-| US102 | View User Profiles | high | As a User, I want to see view user profiles, so that I can see the trustability of others and see who's bidding in what |
-| US103 | Browse Auctions by Category | high | As a User, I want to browse auctions by category, so that I can only see the specific group of items that interest me |
-| US104 | Search Auctions | high | As a User, I want to search auctions, so that I look for only a very restrained group of items or even only a specific item. |
-| US105 | Search Users| high | As a User, I want to search other users' profiles, so that I can look into their info and contacts. |
-| US121 | Browse Auctions by price range | low | As a User, I want to search items by price range, so that I can see the cheapest (hence more attractive) items first |
-| US122 | Order by current bidding price | low | As a User, I want to order auctions by current bidding price, so that I can organize items to see the ones that interest me most first. |
-| US123 | Order by auction owner rating | low | As a User, I want to order auctions by auction owner rating, so that I can see the most trustable auctions first.
-| US124 | View the users with the most auctions.| low | As a User, I want to look at the users who have done the most auctions so that I can have a chance to interact with the most experienced users in the website.
-| US125 | View the most expensive auctions ever done| low | As a User, I want to view the most expensive auctions ever done so that I can satisfy my curiosity.
+| US.101 | View Active Auctions | high | As a User, I want to view active auctions, so that I can see if there's any in which I want to participate or just for entertainment |
+| US.102 | View User Profiles | high | As a User, I want to see view user profiles, so that I can see the trustability of others and see who's bidding in what |
+| US.103 | Browse Auctions by Category | high | As a User, I want to browse auctions by category, so that I can only see the specific group of items that interest me |
+| US.104 | Search Auctions | high | As a User, I want to search auctions, so that I look for only a very restrained group of items or even only a specific item. |
+| US.105 | Search Users| high | As a User, I want to search other users' profiles, so that I can look into their info and contacts. |
+| US.121 | Browse Auctions by price range | low | As a User, I want to search items by price range, so that I can see the cheapest (hence more attractive) items first |
+| US.122 | Order by current bidding price | low | As a User, I want to order auctions by current bidding price, so that I can organize items to see the ones that interest me most first. |
+| US.123 | Order by auction owner rating | low | As a User, I want to order auctions by auction owner rating, so that I can see the most trustable auctions first.
+| US.124 | View the users with the most auctions.| low | As a User, I want to look at the users who have done the most auctions so that I can have a chance to interact with the most experienced users in the website.
+| US.125 | View the most expensive auctions ever done| low | As a User, I want to view the most expensive auctions ever done so that I can satisfy my curiosity.
 
 ### 2.2. Authenticated User
 |Identifier|Name|Priority|Description|
 |--- | --- | --- | --- |
-| US201|  Create Auction  | high | As an Authenticated User, I want to create auctions, so that others can see the instrument I'm auctioning and  bid on it
-| US202|  Follow Auction | high | As an Authenticated User, I want to follow an auction, so that I can group my favorite auctions
-| US203| View Followed Auctions| high | As an Authenticated User, I want to view followed auctions, so that I can keep track of my favorite auctions
-| US204| View My Bidding History| high | As an Authenticated User, I want to view the auctions in which I have bid, so that I can reflect on my past bids and I don't have to remember them
-| US205|  View My Auctions | high | As an Authenticated User, I want to view my auctions, so that I can see who is biding on them or if they need to be updated
-| US206| Add Credit to Account| high | As an Authenticated User, I want to add credit to my account, so that I have funds to bid on auctions 
-| US207| Bid on Auction| high | As an Authenticated User, I want to bid on an auction, so that I can participate on auctions and buy items
-| US208| Log out |high| As an Authenticated User, I want to log out, so that my session ends and I can continue browsing anonymously
+| US.201|  Create Auction  | high | As an Authenticated User, I want to create auctions, so that others can see the instrument I'm auctioning and  bid on it
+| US.202|  Follow Auction | high | As an Authenticated User, I want to follow an auction, so that I can group my favorite auctions
+| US.203| View Followed Auctions| high | As an Authenticated User, I want to view followed auctions, so that I can keep track of my favorite auctions
+| US.204| View My Bidding History| high | As an Authenticated User, I want to view the auctions in which I have bid, so that I can reflect on my past bids and I don't have to remember them
+| US.205|  View My Auctions | high | As an Authenticated User, I want to view my auctions, so that I can see who is biding on them or if they need to be updated
+| US.206| Add Credit to Account| high | As an Authenticated User, I want to add credit to my account, so that I have funds to bid on auctions 
+| US.207| Bid on Auction| high | As an Authenticated User, I want to bid on an auction, so that I can participate on auctions and buy items
+| US.208| Log out |high| As an Authenticated User, I want to log out, so that my session ends and I can continue browsing anonymously
 |US.209|Edit Profile|high| As an Authenticated User, I want to be able to edit information about my profile so that my profile is always up to date.
 |US.2010| Delete my Profile|high|As an Authenticated  User, I want to be able to delete my profile so that my data is deleted website database.
 |US.2011| View my Profile|high|As an Authenticated  User, I want to be able to view my profile so that I can see how others users see my profile.
-| US211| Report auction | medium | As an Authenticated User, I want to report an auction, so that I can notify administrators about suspicious auctions
-| US221| Use paypal as payment method| low | As an Authenticated  User, I want to be able to use paypal as a payment method, so that I don't have to give all my credit/debit card information
-| US222|  LiveChat  | low | As an Authenticated User, I want to be able to send and receive messages from other users interested in a certain auction so that I can interact with them.
+| US.211| Report auction | medium | As an Authenticated User, I want to report an auction, so that I can notify administrators about suspicious auctions
+| US.221| Use paypal as payment method| low | As an Authenticated  User, I want to be able to use paypal as a payment method, so that I don't have to give all my credit/debit card information
+| US.222|  LiveChat  | low | As an Authenticated User, I want to be able to send and receive messages from other users interested in a certain auction so that I can interact with them.
 
 ### 2.3 Bidder
 |Identifier|Name|Priority|Description|
@@ -105,10 +105,10 @@
 ### 2.6 Adminstator
 |Identifier|Name|Priority|Description|
 |--- | --- | --- | --- |
-| US601|  Manage Auction  | high | As an Adminstator, I want to manage auctions , so that I can edit inappropriate information
-| US602|  Cancel Auction| high | As an Adminstator, I want to cancel auctions, so that I can remove fradulent auctions
-| US611| Manage Auction Reports| medium | As an Adminstator, I want to manage auction reports, so that I can see the most suspicious auctions
-| US612| Manage Categories| medium | As an Adminstator, I want to manage categories, so that I can keep the different categories relevant and up to date
+| US.601|  Manage Auction  | high | As an Adminstator, I want to manage auctions , so that I can edit inappropriate information
+| US.602|  Cancel Auction| high | As an Adminstator, I want to cancel auctions, so that I can remove fradulent auctions
+| US.611| Manage Auction Reports| medium | As an Adminstator, I want to manage auction reports, so that I can see the most suspicious auctions
+| US.612| Manage Categories| medium | As an Adminstator, I want to manage categories, so that I can keep the different categories relevant and up to date
 
 
 ### 3. Supplementary Requirements
