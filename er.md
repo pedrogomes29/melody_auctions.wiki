@@ -215,8 +215,7 @@
 
 Changes made to the first submission:
 
-1. ...
-2. ...
+1. 
 
 ---
 
