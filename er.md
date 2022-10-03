@@ -162,7 +162,7 @@
 
 ### 2. Wireframes
 
-#### UI01: Page Name
+#### UI01: Home Page
 ![Home](uploads/514e1a978858c94e620a9ba37a089cab/Home.png)
 > **Figure 3: Home Wireframe** \
 1- The admin page is only available to site administrators.\
