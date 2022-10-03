@@ -219,8 +219,6 @@ Changes made to the first submission:
 
 ---
 
-GROUP2111, 28/09/2022
-
 * Afonso Baldo, up202004598@edu.fe.up.pt
 * João Reis, up202007227@edu.fe.up.pt
 * Pedro Gomes, up202006322@edu.fe.up.pt
