@@ -164,20 +164,20 @@
 
 #### UI01: Page Name
 ![Home](uploads/514e1a978858c94e620a9ba37a089cab/Home.png)
-> Figure 3: Home Wireframe
-1- The admin page is only available to site administrators.
-2- This button shows a drop-down list with new notifications.
-3- Allows search by Auctions and Users
-4- Redirects to the list of top auctions and users page (UI13)
-5- BreadCrumbs to help with navigation
-6- This button redirects to the login page if the user is not logged in, or to the auction creation page
-7- This Section shows all categories, if you click on one of them, you are redirected to a list of auctions of that category.
-8- The timer shows how long until the auction ends.
-9- Auction Information, redirect to Auction Details Page
-10- Button that will redirect to list of on Going auctions Page.  
-11- This section shows the auctions that closed recently
-12- Rredirect to Auction Details Page
-13-Button that will redirect to list of closed auctions Page. 
+> **Figure 3: Home Wireframe** \
+1- The admin page is only available to site administrators.\
+2- This button shows a drop-down list with new notifications.\
+3- Allows search by Auctions and Users\
+4- Redirects to the list of top auctions and users page (UI13)\
+5- BreadCrumbs to help with navigation\
+6- This button redirects to the login page if the user is not logged in, or to the auction creation page\
+7- This Section shows all categories, if you click on one of them, you are redirected to a list of auctions of that category.\
+8- The timer shows how long until the auction ends.\
+9- Auction Information, redirect to Auction Details Page\
+10- Button that will redirect to list of on Going auctions Page.\
+11- This section shows the auctions that closed recently\
+12- Rredirect to Auction Details Page\
+13-Button that will redirect to list of closed auctions Page.\ 
 
 
 #### UI08: Profile Page
@@ -188,18 +188,18 @@
 3- Editing the profile image will be available to the profile owner.\
 4- Editing the description will be available to the profile owner.\
 5- Editing the contacts will be available to the profile owner.\
-6- Editing the user's name will be available to the profile owner.
+6- Editing the user's name will be available to the profile owner.\
 
 #### UI12: List of Auctions
 ![List_Auctions](uploads/0d0f71662e2fd742c1dafa6e12555248/List_Auctions.png)
-> Figure 5: List of Auctions
-1- BreadCrumbs to help with navigation
-2- Filters by category
-3- Filters by type
-4- Filters by bid price
-5- Order by price, owner rating
-6- Number of Auctions with these filters
-7- Button that will load more auctions
+> **Figure 5: List of Auctions**
+1- BreadCrumbs to help with navigation\
+2- Filters by category\
+3- Filters by type\
+4- Filters by bid price\
+5- Order by price, owner rating\
+6- Number of Auctions with these filters\
+7- Button that will load more auctions\
 
 #### UI15: Auction Page
 ![auction_page](uploads/23326ed39ce33e0290901d29754f861a/auction_page.png)
