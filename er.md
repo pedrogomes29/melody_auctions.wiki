@@ -219,7 +219,7 @@ Changes made to the first submission:
 
 ---
 
-* Afonso Baldo, up202004598@edu.fe.up.pt
+* Afonso Baldo (editor), up202004598@edu.fe.up.pt 
 * João Reis, up202007227@edu.fe.up.pt
 * Pedro Gomes, up202006322@edu.fe.up.pt
 * Rui Pires, up202008252@edu.f.up.pt
