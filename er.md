@@ -201,7 +201,7 @@
 6- Number of Auctions with these filters\
 7- Button that will load more auctions\
 
-#### UI15: Auction Page
+#### UI15: Auction Details
 ![auction_page](uploads/23326ed39ce33e0290901d29754f861a/auction_page.png)
 > **Figure 6: Auction Wireframe**\
 1- Editing the product's name will be available to the auctioneer.\
