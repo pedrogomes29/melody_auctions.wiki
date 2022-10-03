@@ -192,7 +192,7 @@
 
 #### UI12: List of Auctions
 ![List_Auctions](uploads/0d0f71662e2fd742c1dafa6e12555248/List_Auctions.png)
-> **Figure 5: List of Auctions**
+> **Figure 5: List of Auctions**\
 1- BreadCrumbs to help with navigation\
 2- Filters by category\
 3- Filters by type\
