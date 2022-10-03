@@ -176,8 +176,8 @@
 9- Auction Information, redirect to Auction Details Page\
 10- Button that will redirect to list of on Going auctions Page.\
 11- This section shows the auctions that closed recently\
-12- Rredirect to Auction Details Page\
-13-Button that will redirect to list of closed auctions Page.\ 
+12- Redirect to Auction Details Page\
+13- Button that will redirect to list of closed auctions Page.\ 
 
 
 #### UI08: User Profile
@@ -207,7 +207,7 @@
 1- Editing the product's name will be available to the auctioneer.\
 2- Editing the product's description will be available to the auctioneer.\
 3- Editing the product's image will be available to the auctioneer by clicking on it.\
-4- Visual representation of a chat box, that uppon clicked will allow users to communicate within a singular auction.\
+4- Visual representation of a chat box, that upon clicked will allow users to communicate within a singular auction.\
 5- Bid button that will be visible for every user, except for the owner of the auction.
 ---
 
