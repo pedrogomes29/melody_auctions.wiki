@@ -132,8 +132,8 @@
 ### 3.2.  Technical requirements
 |Identifier|Name|Description|
 |--- | --- | --- |
-|TR01 |Availability|**The system must be available during 99% of the day. It's important that users know that they can access the system anytime of the day.**
-|TR02 |Accessibility|The system should make sure that any user is able to access it, regardless if they have handicap or not.
+|TR01 |Availability|**The system must be available during 99% of the day. It's important that users know that they can access the system any time of the day.**
+|TR02 |Accessibility|The system should make sure that any user is able to access it, regardless if they are handicap or not.
 |TR03 |Usability|**The system should be simple and easy to use. MelodyAuctions is designed to be an easy navigation auctioning system that provides easy accessibility to all its users.**
 |TR04 |Performance|  **The system must ensure short response times so it doesn't bore the users. It's important that operations run as smoothly as possible i.e When a user bids higher than the current bid, everyone must see it immediately.**
 |TR05 |Web application|The system should be implemented as a web application with dynamic pages (HTML5, JavaScript, CSS3 and PHP).
@@ -167,14 +167,14 @@
 > **Figure 3: Home Wireframe** \
 1- The admin page is only available to site administrators.\
 2- This button shows a drop-down list with new notifications.\
-3- Allows search by Auctions and Users\
+3- Allows searching by Auctions and Users\
 4- Redirects to the list of top auctions and users page (UI13)\
 5- BreadCrumbs to help with navigation\
-6- This button redirects to the login page if the user is not logged in, or to the auction creation page\
-7- This Section shows all categories, if you click on one of them, you are redirected to a list of auctions of that category.\
+6- This button redirects to the login page if the user is not logged in, or to the auction creation page otherwise\
+7- This Section shows all categories. If you click on one of them, you are redirected to a list of auctions of that category.\
 8- The timer shows how long until the auction ends.\
 9- Auction Information, redirect to Auction Details Page\
-10- Button that will redirect to list of on Going auctions Page.\
+10- Button that will redirect to list of on going auctions Page.\
 11- This section shows the auctions that closed recently\
 12- Redirect to Auction Details Page\
 13- Button that will redirect to list of closed auctions Page.
@@ -197,8 +197,8 @@
 2- Filters by category\
 3- Filters by type\
 4- Filters by bid price\
-5- Order by price, owner rating\
-6- Number of Auctions with these filters\
+5- Order by price or owner rating\
+6- Number of Auctions retrieved\
 7- Button that will load more auctions
 
 #### UI15: Auction Details
