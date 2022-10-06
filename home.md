@@ -6,7 +6,7 @@
 
 ## Project Components 
 - [ER: Requirements Specification](/er) 
-- EBD: Database Specification 
+- [EBD: Database Specification](/ebd) 
 - EAP: Architecture Specification and Prototype 
 - PA: Product and Presentation
 ## Artefacts Checklist 
@@ -18,4 +18,4 @@
 * Pedro Gomes, [up202006322@up.pt](mailto:up202006322@up.pt)
 * Rui Pires, [up202008252@up.pt](mailto:up202008252@up.pt)
 ---
-GROUP2211, 29/09/2022
+GROUP2211, 06/10/2022
