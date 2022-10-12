@@ -25,26 +25,31 @@
 
 > Brief presentation of the artefact goals.
 
-### 1. Relational Schema
+## 1. Relational Schema
 
-> The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.  
-> Relation schemas are specified in the compact notation:  
 
 | Relation reference | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
-| R01                | Table1(__id__, attribute NN)                     |
-| R02                | Table2(__id__, attribute → Table1 NN)            |
-| R03                | Table3(__id1__, id2 → Table2, attribute UK NN)   |
-| R04                | Table4((__id1__, __id2__) → Table3, id3, attribute CK attribute > 0) |
+| R01                | Admin(__id__, firstName NN, lastName NN, username UK NN, password NN, email UK NN, photo, description, contact)                     |
+| R02                | AuthenticatedUser(__id__, firstName NN, lastName NN, username UK NN, password NN, email UK NN, photo, description, contact, balance NN CK balance>0)
+| R03|Report(__id__,text NN,date NN, reportStateID -> ReportState NN, reported -> AuthenticatedUser, reporter -> AuthenticatedUser)
+| R04| Auction(__id__, name NN, startDate NN, startPrice CK startPrice>=0 NN, currentPrice, lastBidDate,minBidDif CK minBid>=0,photo,description, CK currentPrice>= startPrice,CK lastBidDate>= startDate,ownerID ->AuthenticatedUser NN)
+| R05                | Review (__id__, reviewerID -> AuthenticatedUser NN, reviewedID -> AuthenticatedUser NN,date NN DF Today, comment,rating NN CK 0<=rating<=5 )   |
+| R06                | Category(__id__, name UK NN) |
+| R07                | Manufactor (__id__,name UK NN ) | 
+| R08                | Notification (__id__, text NN, date NN DF Today ) |
+| R09                | Bid (__id__,userID -> AuthenticatedUser NN, auctionID-> Auction NN, value NN CK value>=0, date NN DF Today)
+| R10 | Follow( __auctionID__ -> Auction,__user__ ->AuthenticatedUser)
 
 ### 2. Domains
 
-> The specification of additional domains can also be made in a compact form, using the notation:  
+> The specification of additional domains can also be made in a compact form, using the notation:
 
 | Domain Name | Domain Specification           |
 | ----------- | ------------------------------ |
 | Today	      | DATE DEFAULT CURRENT_DATE      |
 | Priority    | ENUM ('High', 'Medium', 'Low') |
+
 
 ### 3. Schema validation
 
