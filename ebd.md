@@ -11,7 +11,7 @@
 > UML class diagram containing the classes, associations, multiplicity and roles.  
 > For each class, the attributes, associations and constraints are included in the class diagram.
 
-![Database.drawio](uploads/6611be88ebb774ab469e1158c8fa7dbc/Database.drawio.png)
+![Database](uploads/f0ef8294a192412811ff208291ffaf3f/Database.png))88ebb774ab469e1158c8fa7dbc/Database.drawio.png)
 
 ### 2. Additional Business Rules
  
@@ -173,3 +173,4 @@ GROUP2211, 03/10/2022
 * João Reis, up202007227@edu.fe.up.pt
 * Pedro Gomes, up202006322@edu.fe.up.pt
 * Rui Pires, up202008252@edu.f.up.pt
+![Database](uploads/ddc83cc7061bc5f77fc533e3648dd581/Database.png)
