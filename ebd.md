@@ -54,18 +54,152 @@
 
 > To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.  
 
-| **TABLE R01**   | User               |
+### 3. Schema validation
+
+> To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
+
+| **TABLE R01**   | Admin               |
 | --------------  | ---                |
-| **Keys**        | { id }, { email }  |
+| **Keys**        | { id }, {username}, { email }  |
 | **Functional Dependencies:** |       |
-| FD0101          | id → {email, name} |
-| FD0102          | email → {id, name} |
+| FD0101          | id → {firstName, lastName, username, password, email, photo, description, contact } |
+| FD0102          | username → {id,firstName, lastName, password, email, photo, description, contact } |
+| FD0103          | email → {id, firstName, lastName,username, password, photo, description, contact} |
 | ...             | ...                |
 | **NORMAL FORM** | BCNF               |
 
-> If necessary, description of the changes necessary to convert the schema to BCNF.  
-> Justification of the BCNF.  
+| **TABLE R02**   | AuthenticatedUser  |
+| --------------  | ---                |
+| **Keys**        | { id }, {username}, { email }  |
+| **Functional Dependencies:** |       |
+| FD0101          | id → {firstName, lastName, username, password, email, photo, description, contact, balance } |
+| FD0102          | username → {id,firstName, lastName, password, email, photo, description, contact, balance } |
+| FD0103          | email → {id, firstName, lastName,username, password, photo, description, contact, balance } |
+| ...             | ...                |
+| **NORMAL FORM** | BCNF               |
 
+| **TABLE R03**   | Report  |
+| --------------  | ---                |
+| **Keys**        | { id }  |
+| **Functional Dependencies:** |       |
+| FD0101          |       id →  {text NN,date NN, reportStateID, reported, reporter}          |
+| ...             | ...                |
+| **NORMAL FORM** | BCNF               |
+
+| **TABLE R04**   | Auction  |
+| --------------  | ---                |
+| **Keys**        | { id }  |
+| **Functional Dependencies:** |       |
+| FD0101          |       id →  {name, startDate, startPrice, currentPrice, lastBidDate, minBidDif, photo, description,ownerID,categoryID, ManufactorId, endDate,winnerId}          |
+| ...             | ...                |
+| **NORMAL FORM** | BCNF               |
+
+| **TABLE R05**   | Review  |
+| --------------  | ---                |
+| **Keys**        | { id }  |
+| **Functional Dependencies:** |       |
+| FD0101          |       id → {reviewerID, reviewedID, date, comment, rating}|
+| ...             | ...                |
+| **NORMAL FORM** | BCNF               |
+
+| **TABLE R06**   | Category  |
+| --------------  | ---                |
+| **Keys**        | { id } , {name} |
+| **Functional Dependencies:** |       |
+| FD0101          |       id → {name}  |
+| FD0102          |       name → {o}  |
+| ...             | ...                |
+| **NORMAL FORM** | BCNF               |
+
+| **TABLE R07**   | Manufactor               |
+| --------------  | ---                |
+| **Keys**        | { id }, { name }   |
+| **Functional Dependencies:**|        |
+| FD0701          | id → {name}        |
+| FD0702          | name → {id} |
+| **NORMAL FORM** | BCNF               |
+
+| **TABLE R08**   | Notification               |
+| --------------  | ---                |
+| **Keys**        | { id }             |
+| **Functional Dependencies:**|        |
+| FD0801          | id → {text, date, beenRead}  |
+| **NORMAL FORM** | BCNF               |
+
+| **TABLE R09**   | Bid               |
+| --------------  | ---                |
+| **Keys**        | { id }             |
+| **Functional Dependencies:**|        |
+| FD0901          | id → {userID, auctionID, value, date}  |
+| **NORMAL FORM** | BCNF               |
+
+| **TABLE R10**   | Follow               |
+| --------------  | ---                |
+| **Keys**        | {auctionID}, {user}|
+| **Functional Dependencies:**|        |
+| FD1001          | auctionID → {user}  |
+| FD1002          | user → {auctionID}  |
+| **NORMAL FORM** | BCNF               |
+
+| **TABLE R11**   | ReportState               |
+| --------------  | ---                |
+| **Keys**        | { id}, {state}    |
+| **Functional Dependencies:**|        |
+| FD1101          | id → {state}      |
+| FD1102          | state → {id}      |
+| **NORMAL FORM** | BCNF               |
+
+| **TABLE R12**   | Message          |
+| --------------  | ---                |
+| **Keys**        | { id}            |
+| **Functional Dependencies:**|        |
+| FD1201          | id → {authenticatedUserId, auctionId, text, date}      |
+| **NORMAL FORM** | BCNF               |
+
+
+| **TABLE R13**   | Message          |
+| --------------  | ---                |
+| **Keys**        | { id}            |
+| **Functional Dependencies:**|        |
+| FD1301          | id → {authenticatedUserId, auctionId, text, date}      |
+| **NORMAL FORM** | BCNF               |
+
+
+| **TABLE R14**   | BidNotification               |
+| --------------  | ---                |
+| **Keys**        | { notificationId}              |
+| **Functional Dependencies:**|        |
+| FD01401          | notificationId → {bidId}  |
+| **NORMAL FORM** | BCNF               |
+
+| **TABLE R15**   | AuctionEndingNotification |
+| --------------  | ---                |
+| **Keys**        | { notificationId}              |
+| **Functional Dependencies:**|        |
+| FD01501          | notificationId → {auctionId}  |
+| **NORMAL FORM** | BCNF               |
+
+| **TABLE R16**   | AuctionEndedNotification |
+| --------------  | ---                |
+| **Keys**        | { notificationId}              |
+| **Functional Dependencies:**|        |
+| FD01601          | notificationId → {auctionId}  |
+| **NORMAL FORM** | BCNF               |
+
+| **TABLE R17**   | AuctionCanceledNotification |
+| --------------  | ---                |
+| **Keys**        | { notificationId}              |
+| **Functional Dependencies:**|        |
+| FD01701          | notificationId → {auctionId}  |
+| **NORMAL FORM** | BCNF               |
+
+| **TABLE R18**   | AuthenticatedUserNotification |
+| --------------  | ---                |
+| **Keys**        | { notificationId},{authenticatedUserId}              |
+| **Functional Dependencies:**|        |
+| FD01801          | notificationId → {authenticatedUserId}  |
+| FD01802          | authenticatedUserIdnotificationId → {authenticatedUserId}  |
+| **NORMAL FORM** | BCNF               |
 
 ---
 
