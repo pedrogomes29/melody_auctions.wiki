@@ -31,14 +31,22 @@
 | ------------------ | ------------------------------------------------ |
 | R01                | Admin(__id__, firstName NN, lastName NN, username UK NN, password NN, email UK NN, photo, description, contact)                     |
 | R02                | AuthenticatedUser(__id__, firstName NN, lastName NN, username UK NN, password NN, email UK NN, photo, description, contact, balance NN CK balance>0)
-| R03|Report(__id__,text NN,date NN, reportStateID -> ReportState NN, reported -> AuthenticatedUser, reporter -> AuthenticatedUser)
-| R04| Auction(__id__, name NN, startDate NN, startPrice CK startPrice>=0 NN, currentPrice, lastBidDate,minBidDif CK minBid>=0,photo,description, CK currentPrice>= startPrice,CK lastBidDate>= startDate,ownerID ->AuthenticatedUser NN)
-| R05                | Review (__id__, reviewerID -> AuthenticatedUser NN, reviewedID -> AuthenticatedUser NN,date NN DF Today, comment,rating NN CK 0<=rating<=5 )   |
+| R03                | Report(__id__,text NN,date NN, reportStateID -> ReportState NN, reported -> AuthenticatedUser, reporter -> AuthenticatedUser)
+| R04                | Auction(__id__, name NN, startDate NN, startPrice CK startPrice>=0 NN, currentPrice, lastBidDate,minBidDif CK minBid>=0,photo,description, CK currentPrice>= startPrice,CK lastBidDate>= startDate,ownerID ->AuthenticatedUser NN,categoryID -> Category,ManufactorId->Manufactor,endDate,winnerId->AuthenticatedUser)
+| R05                | Review (__id__, reviewerID -> AuthenticatedUser NN, reviewedID -> AuthenticatedUser NN,date NN DF Today, comment,rating NN CK 0<=rating<=5 ) 
 | R06                | Category(__id__, name UK NN) |
 | R07                | Manufactor (__id__,name UK NN ) | 
 | R08                | Notification (__id__, text NN, date NN DF Today ) |
-| R09                | Bid (__id__,userID -> AuthenticatedUser NN, auctionID-> Auction NN, value NN CK value>=0, date NN DF Today)
-| R10 | Follow( __auctionID__ -> Auction,__user__ ->AuthenticatedUser)
+| R09                | Bid (__id__,userID -> AuthenticatedUser NN, auctionID-> Auction NN, value NN CK value>=0, date NN DF Today) |
+| R10                | Follow( __auctionID__ -> Auction,__user__ ->AuthenticatedUser) |
+| R11                | ReportState(__id__,state UK NN)
+| R12                | Message(__id__,authenticatedUserId -> AuthenticatedUser NN, auctionId -> Auction NN, text NN, date NN)
+| R13                | Notification(__id__,date NN,beenRead DEFAULT False)
+| R14                | BidNotification(__notificationId__->Notification,bidId->Bid)
+| R15                | AuctionEndingNotification(__notificationId__->Notification,auctionId->Auction)
+| R16                | AuctionEndedNotification(__notificationId__->Notification,auctionId->Auction)
+| R17                | AuctionCanceledNotification(__notificationId__->Notification,auctionId->Auction)
+| R18                | AuthenticatedUserNotification(__notificationId__->Notification,__authenticatedUserId__->AuthenticatedUser)
 
 ### 2. Domains
 
@@ -47,16 +55,11 @@
 | Domain Name | Domain Specification           |
 | ----------- | ------------------------------ |
 | Today	      | DATE DEFAULT CURRENT_DATE      |
-| Priority    | ENUM ('High', 'Medium', 'Low') |
 
 
 ### 3. Schema validation
 
 > To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.  
-
-### 3. Schema validation
-
-> To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
 
 | **TABLE R01**   | Admin               |
 | --------------  | ---                |
