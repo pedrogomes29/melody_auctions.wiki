@@ -204,10 +204,23 @@
 
 | **Relation reference** | **Relation Name** | **Order of magnitude**        | **Estimated growth** |
 | ------------------ | ------------- | ------------------------- | -------- |
-| R01                | Table1        | units|dozens|hundreds|etc | order per time |
-| R02                | Table2        | units|dozens|hundreds|etc | dozens per month |
-| R03                | Table3        | units|dozens|hundreds|etc | hundreds per day |
-| R04                | Table4        | units|dozens|hundreds|etc | no growth |
+| R01                | Admin                         | 10    | 1/year
+| R02                | AuthenticatedUser             | 10k   | 100/day
+| R03                | Report                        | 1k    | 10/day
+| R04                | Auction                       | 10k   | 100/day
+| R05                | Review                        | 1k    | 10/day  
+| R06                | Category                      | 10    | 1/year  
+| R07                | Manufactor                    | 10    | 1/year
+| R08                | Bid                           | 100k  | 1K/day
+| R09                | Follow                        | 100k  | 1K/day
+| R10                | ReportState                   | 1     | ~0
+| R11                | Message                       | 1M    | 10k/day
+| R12                | Notification                  | 1M    | 10k/day
+| R13                | BidNotification               | 1M    | 10k/day 
+| R14                | AuctionEndingNotification     | 100k  | 1k/day
+| R15                | AuctionEndedNotification      | 100k  | 1k/day
+| R16                | AuctionCanceledNotification   | 100k  | 1k/day
+
 
 
 ### 2. Proposed Indices
