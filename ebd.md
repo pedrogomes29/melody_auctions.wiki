@@ -39,7 +39,7 @@
 | R06                | Category(__id__, name UK NN) |
 | R07                | Manufactor (__id__,name UK NN ) | 
 | R08                | Bid (__id__,userID -> AuthenticatedUser NN, auctionID-> Auction NN, value NN CK value>=0, date NN DF Today) |
-| R09                | Follow( __auctionID__ -> Auction,__user__ ->AuthenticatedUser) |
+| R09                | Follow(__id__, auctionId -> Auction,user ->AuthenticatedUser) |
 | R10                | ReportState(__id__,state UK NN)
 | R11                | Message(__id__,authenticatedUserId -> AuthenticatedUser NN, auctionId -> Auction NN, text NN, date NN)
 | R12                | Notification(__id__,date NN,beenRead DEFAULT False)
@@ -132,10 +132,9 @@
 
 | **TABLE R09**   | Follow               |
 | --------------  | ---                |
-| **Keys**        | {auctionID}, {user}|
+| **Keys**        | {id}|
 | **Functional Dependencies:**|        |
-| FD1001          | auctionID → {user}  |
-| FD1002          | user → {auctionID}  |
+| FD1001          | id → {userId, auctionId}  |
 | **NORMAL FORM** | BCNF               |
 
 | **TABLE R10**   | ReportState               |
