@@ -47,7 +47,6 @@
 | R14                | AuctionEndingNotification(__notificationId__->Notification,auctionId->Auction)
 | R15                | AuctionEndedNotification(__notificationId__->Notification,auctionId->Auction)
 | R16                | AuctionCanceledNotification(__notificationId__->Notification,auctionId->Auction)
-| R17                | AuthenticatedUserNotification(__notificationId__->Notification,__authenticatedUserId__->AuthenticatedUser)
 
 ### 2. Domains
 
@@ -189,14 +188,6 @@
 | **Keys**        | { notificationId}              |
 | **Functional Dependencies:**|        |
 | FD01701          | notificationId → {auctionId}  |
-| **NORMAL FORM** | BCNF               |
-
-| **TABLE R18**   | AuthenticatedUserNotification |
-| --------------  | ---                |
-| **Keys**        | { notificationId},{authenticatedUserId}              |
-| **Functional Dependencies:**|        |
-| FD01801          | notificationId → {authenticatedUserId}  |
-| FD01802          | authenticatedUserIdnotificationId → {authenticatedUserId}  |
 | **NORMAL FORM** | BCNF               |
 
 ---
