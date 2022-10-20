@@ -16,7 +16,7 @@
 1. Password must have at least 8 characters and contain 1 uppercase 1, lowercase and 1 number 
 2. The added bid must be at least 'minBidDiff' greater than the previous one and its date must be later than the previous bid of that auction.
 3. The autenticated user can only give one review per auction that he/she has won.
-4. The autenticated user can only give one report per auction.
+4. The autenticated user can only give one report to an auction.
 
 
 ---
