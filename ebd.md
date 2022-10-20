@@ -162,28 +162,28 @@
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R14**   | BidNotification               |
+| **TABLE R13**   | BidNotification               |
 | --------------  | ---                |
 | **Keys**        | { notificationId}              |
 | **Functional Dependencies:**|        |
 | FD01401          | notificationId → {bidId}  |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R15**   | AuctionEndingNotification |
+| **TABLE R14**   | AuctionEndingNotification |
 | --------------  | ---                |
 | **Keys**        | { notificationId}              |
 | **Functional Dependencies:**|        |
 | FD01501          | notificationId → {auctionId}  |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R16**   | AuctionEndedNotification |
+| **TABLE R15**   | AuctionEndedNotification |
 | --------------  | ---                |
 | **Keys**        | { notificationId}              |
 | **Functional Dependencies:**|        |
 | FD01601          | notificationId → {auctionId}  |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R17**   | AuctionCanceledNotification |
+| **TABLE R16**   | AuctionCanceledNotification |
 | --------------  | ---                |
 | **Keys**        | { notificationId}              |
 | **Functional Dependencies:**|        |
