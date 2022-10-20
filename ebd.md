@@ -34,7 +34,7 @@
 | R01                | Admin(__id__, firstName NN, lastName NN, username UK NN, password NN, email UK NN, photo, description, contact)                     |
 | R02                | AuthenticatedUser(__id__, firstName NN, lastName NN, username UK NN, password NN, email UK NN, photo, description, contact, balance NN CK balance>0)
 | R03                | Report(__id__,text NN,date NN, reportStateID -> ReportState NN, reported -> AuthenticatedUser, reporter -> AuthenticatedUser)
-| R04                | Auction(__id__, name NN, startDate NN, startPrice CK startPrice>=0 NN, currentPrice, lastBidDate,minBidDif CK minBid>=0,photo,description, CK currentPrice>= startPrice,CK lastBidDate>= startDate,ownerID ->AuthenticatedUser NN,categoryID -> Category,ManufactorId->Manufactor,endDate,winnerId->AuthenticatedUser)
+| R04                | Auction(__id__, name NN, startDate NN, startPrice CK startPrice>=0 NN, currentPrice, lastBidDate,minBidDif CK minBid>=0,photo,description, CK currentPrice>= startPrice,CK lastBidDate>= startDate,ownerID ->AuthenticatedUser NN,categoryID -> Category,ManufactorId->Manufactor,endDate,winnerId->AuthenticatedUser, CK endDate>=startDate)
 | R05                | Review (__id__, reviewerID -> AuthenticatedUser NN, reviewedID -> AuthenticatedUser NN,date NN DF Today, comment,rating NN CK 0<=rating<=5 ) 
 | R06                | Category(__id__, name UK NN) |
 | R07                | Manufactor (__id__,name UK NN ) | 
