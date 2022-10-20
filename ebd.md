@@ -38,17 +38,16 @@
 | R05                | Review (__id__, reviewerID -> AuthenticatedUser NN, reviewedID -> AuthenticatedUser NN,date NN DF Today, comment,rating NN CK 0<=rating<=5 ) 
 | R06                | Category(__id__, name UK NN) |
 | R07                | Manufactor (__id__,name UK NN ) | 
-| R08                | Notification (__id__, text NN, date NN DF Today ) |
-| R09                | Bid (__id__,userID -> AuthenticatedUser NN, auctionID-> Auction NN, value NN CK value>=0, date NN DF Today) |
-| R10                | Follow( __auctionID__ -> Auction,__user__ ->AuthenticatedUser) |
-| R11                | ReportState(__id__,state UK NN)
-| R12                | Message(__id__,authenticatedUserId -> AuthenticatedUser NN, auctionId -> Auction NN, text NN, date NN)
-| R13                | Notification(__id__,date NN,beenRead DEFAULT False)
-| R14                | BidNotification(__notificationId__->Notification,bidId->Bid)
-| R15                | AuctionEndingNotification(__notificationId__->Notification,auctionId->Auction)
-| R16                | AuctionEndedNotification(__notificationId__->Notification,auctionId->Auction)
-| R17                | AuctionCanceledNotification(__notificationId__->Notification,auctionId->Auction)
-| R18                | AuthenticatedUserNotification(__notificationId__->Notification,__authenticatedUserId__->AuthenticatedUser)
+| R08                | Bid (__id__,userID -> AuthenticatedUser NN, auctionID-> Auction NN, value NN CK value>=0, date NN DF Today) |
+| R09                | Follow( __auctionID__ -> Auction,__user__ ->AuthenticatedUser) |
+| R10                | ReportState(__id__,state UK NN)
+| R11                | Message(__id__,authenticatedUserId -> AuthenticatedUser NN, auctionId -> Auction NN, text NN, date NN)
+| R12                | Notification(__id__,date NN,beenRead DEFAULT False)
+| R13                | BidNotification(__notificationId__->Notification,bidId->Bid)
+| R14                | AuctionEndingNotification(__notificationId__->Notification,auctionId->Auction)
+| R15                | AuctionEndedNotification(__notificationId__->Notification,auctionId->Auction)
+| R16                | AuctionCanceledNotification(__notificationId__->Notification,auctionId->Auction)
+| R17                | AuthenticatedUserNotification(__notificationId__->Notification,__authenticatedUserId__->AuthenticatedUser)
 
 ### 2. Domains
 
@@ -124,21 +123,15 @@
 | FD0702          | name → {id} |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R08**   | Notification               |
-| --------------  | ---                |
-| **Keys**        | { id }             |
-| **Functional Dependencies:**|        |
-| FD0801          | id → {text, date, beenRead}  |
-| **NORMAL FORM** | BCNF               |
 
-| **TABLE R09**   | Bid               |
+| **TABLE R08**   | Bid               |
 | --------------  | ---                |
 | **Keys**        | { id }             |
 | **Functional Dependencies:**|        |
 | FD0901          | id → {userID, auctionID, value, date}  |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R10**   | Follow               |
+| **TABLE R09**   | Follow               |
 | --------------  | ---                |
 | **Keys**        | {auctionID}, {user}|
 | **Functional Dependencies:**|        |
@@ -146,7 +139,7 @@
 | FD1002          | user → {auctionID}  |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R11**   | ReportState               |
+| **TABLE R10**   | ReportState               |
 | --------------  | ---                |
 | **Keys**        | { id}, {state}    |
 | **Functional Dependencies:**|        |
@@ -154,7 +147,7 @@
 | FD1102          | state → {id}      |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R12**   | Message          |
+| **TABLE R11**   | Message          |
 | --------------  | ---                |
 | **Keys**        | { id}            |
 | **Functional Dependencies:**|        |
@@ -162,11 +155,11 @@
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R13**   | Message          |
+| **TABLE R12**   | Notification|
 | --------------  | ---                |
-| **Keys**        | { id}            |
+| **Keys**        | {id}            |
 | **Functional Dependencies:**|        |
-| FD1301          | id → {authenticatedUserId, auctionId, text, date}      |
+| FD1301          | id → {data,beenRead}      |
 | **NORMAL FORM** | BCNF               |
 
 
