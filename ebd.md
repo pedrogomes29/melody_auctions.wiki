@@ -355,8 +355,201 @@ CREATE INDEX user_search_idx ON user USING GIST (tsvectors);
 
 | **Trigger**      | TRIGGER01                              |
 | ---              | ---                                    |
-| **Description**  | Trigger description, including reference to the business rules involved |
-| `SQL code`                                             ||
+| **Description**  | The owner of an auction cannot bid in its own auction. |
+| `SQL code`       |
+
+```
+CREATE OR REPLACE FUNCTION public.owner_auction()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+	BEGIN
+        IF EXISTS (SELECT * FROM auction as A WHERE NEW.userid = a.ownerid and a.id = new.auctionid) THEN
+           RAISE EXCEPTION 'The owner of an auction cannot bid in its own auction';
+        END IF;
+        RETURN NEW;
+	END;
+$function$
+;
+```
+
+
+| **Trigger**      | TRIGGER02                              |
+| ---              | ---                                    |
+| **Description**  | The added bid must be at least 'minBidDiff' greater than the previous one and its date must be later than the previous bid of that auction. |
+| `SQL code`                                             || 
+
+```
+CREATE OR REPLACE FUNCTION public.min_bid_diff()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+DECLARE mindiff float8;
+		last_price float8;
+		startprice float8;
+
+begin
+		
+		select auction.startprice, auction.currentprice, auction.minbiddif  from auction where NEW.auctionID = auction.id into startprice, last_price, mindiff;
+		
+			
+		if  startprice > NEW.value THEN
+           RAISE EXCEPTION 'The bid value must be greater than %.', startprice;
+        elsif last_price is not null and  last_price + mindiff > NEW.value THEN
+           RAISE EXCEPTION 'The bid value must be greater than % ', last_price+mindiff;
+        END IF;
+        RETURN NEW;
+END
+$function$
+;
+```
+
+
+| **Trigger**      | TRIGGER03                            |
+| ---              | ---                                    |
+| **Description**  | One authenticated user cannot report another authenticaded user more than once  |
+| `SQL code`       
+```
+CREATE OR REPLACE FUNCTION public.one_report()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+	BEGIN
+	IF EXISTS (SELECT * FROM Report as R WHERE NEW.reporterid = R.reporterid and R.reportedid = new.reportedid) THEN
+           RAISE EXCEPTION 'Cant report a user more than once';
+        END IF;
+        RETURN NEW;
+	END;
+$function$
+;
+```
+
+| **Trigger**      | TRIGGER04                           |
+| ---              | ---                                    |
+| **Description**  | The user must have a superior balance than the amount they are trying to bid  |
+| `SQL code` 
+```
+CREATE OR REPLACE FUNCTION public.must_have_balance()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+	BEGIN
+		if EXISTS (select * from authenticateduser where new.userid = id and new.value > balance) then 
+		raise exception 'Insuficient balance to bid that value';
+		end if;
+		return new;
+	END;
+$function$
+;
+```
+
+| **Trigger**      | TRIGGER05                          |
+| ---              | ---                                    |
+| **Description**  | The user cannot bid on an auction already won.  |
+| `SQL code` 
+
+```
+CREATE OR REPLACE FUNCTION public.bid_already_won()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+	BEGIN
+		if EXISTS (select * from auction where new.auctionid = id and winnerid is not null) then 
+		raise exception 'Cannot bid on an auction already won';
+		end if;
+		return new;
+	END;
+$function$
+;
+```
+
+| **Trigger**      | TRIGGER06                          |
+| ---              | ---                                    |
+| **Description**  | When a bid is added to an auction, the balance of the the person who was winning is retrieved to them and the balance of the person who made the bid is reduced  |
+| `SQL code` 
+```
+CREATE OR REPLACE FUNCTION public.update_balance()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+DECLARE 
+		last_price float8;
+		last_bidder int4;
+
+begin
+		
+		select userid , value  from bid  where NEW.auctionID = bid.auctionID and new.id != bid.id order by value desc
+				into last_bidder, last_price;
+		if last_bidder is not null then
+			update authenticateduser set balance = (balance+last_price) where id=last_bidder;
+			update authenticateduser set balance = (balance-new.value) where id=new.userid;
+		end if;
+	
+        RETURN NEW;
+END
+$function$
+;
+```
+
+| **Trigger**      | TRIGGER07                          |
+| ---              | ---                                    |
+| **Description**  | When a new bid is added, the current price of the auction needs to be updated  |
+| `SQL code` 
+```
+CREATE OR REPLACE FUNCTION public.update_current_price()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+	BEGIN
+		update auction set currentprice = new.value where auction.id = new.auctionid;
+		return new;
+	END;
+$function$
+;
+```
+
+| **Trigger**      | TRIGGER08                       |
+| ---              | ---                                    |
+| **Description**  |  When an update occurs in the auction relation we check if the auction has a winner, if thats true we update the owner balance. |
+| `SQL code` 
+```
+CREATE OR REPLACE FUNCTION public.update_owner_balance()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+declare  
+	winner int4;
+	winvalue float8;
+	last_bidder int4;
+begin
+	
+		if new.winnerid is null then
+			return new;
+		end if;
+		
+		select winnerid, currentprice from auction  where auction.id = new.id into winner, winvalue;
+		
+		if winvalue is null then
+			raise exception 'Current Price is null';
+		elsif winner is not null then
+			raise exception 'Auction already has a winner';
+		else
+			select bid.userid  from bid where bid.auctionid = new.id and bid.value = winvalue into last_bidder;
+			if last_bidder is not null then
+				update authenticateduser  set balance  = (balance+ winvalue)
+						where id=new.ownerid;
+			else
+				raise exception 'Auction already has a winner';
+			end if;	
+		end if;
+	
+	
+        RETURN NEW;
+END
+$function$
+;
+```
+---
 
 ### 4. Transactions
  
