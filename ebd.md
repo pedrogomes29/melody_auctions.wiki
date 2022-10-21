@@ -220,8 +220,6 @@
 | R15                | AuctionEndedNotification      | 100k  | 1k/day
 | R16                | AuctionCanceledNotification   | 100k  | 1k/day
 
-
-
 ### 2. Proposed Indices
 
 #### 2.1. Performance Indices
@@ -230,27 +228,125 @@
 
 | **Index**           | IDX01                                  |
 | ---                 | ---                                    |
-| **Relation**        | Relation where the index is applied    |
-| **Attribute**       | Attribute where the index is applied   |
-| **Type**            | B-tree, Hash, GiST or GIN              |
-| **Cardinality**     | Attribute cardinality: low/medium/high |
-| **Clustering**      | Clustering of the index                |
-| **Justification**   | Justification for the proposed index   |
-| `SQL code`                                                  ||
+| **Relation**        | Auction    |
+| **Attribute**       | currentprice   |
+| **Type**            | B-tree             |
+| **Cardinality**     | Attribute cardinality:  high |
+| **Clustering**      | No             |
+| **Justification**   | Table 'auction' is large. It is frequently accessed to obtain auctions. Filtering is done by price range and auctions can be ordered by price. A b-tree index allows for faster date range queries based on the price and faster sorting. However, expected update frequency is high, so no clustering is proposed.|
+| `SQL code`  |CREATE INDEX auction_price ON Auction USING btree (currentprice);|
+
+| **Index**           | IDX02                                  |
+| ---                 | ---                                    |
+| **Relation**        | Auction    |
+| **Attribute**       | idcategory   |
+| **Type**            | hash             |
+| **Cardinality**     | Attribute cardinality: low  |
+| **Clustering**      | No             |
+| **Justification**   | Table 'auction' is frequently accessed to obtain a auctions. Filtering is done by exact match, thus an hash type is best suited. From the different candidate indexes on the table 'auction', categoryid is the most interesting since obtaining all auctions for a given category is a frequent request. However, expected update frequency is high and cardinality is low, so clustering is not proposed.|
+| `SQL code`  |CREATE INDEX auction_category ON Auction USING hash(idcategory);  |
+
+| **Index**           | IDX03                                  |
+| ---                 | ---                                    |
+| **Relation**        | Bid    |
+| **Attribute**       | auctionid   |
+| **Type**            | hash            |
+| **Cardinality**     | Attribute cardinality: high |
+| **Clustering**      | No             |
+| **Justification**   | Table 'bid' is frequently accessed to obtain bids from a certain auction. Filtering is done by exact match, thus an hash type is best suited. Cardinality is high (the number of auctions), but update frequency is also very high, so clustering is not proposed.|
+| `SQL code`  | CREATE INDEX bid_auction ON bid USING hash (auctionid);|
 
 
 #### 2.2. Full-text Search Indices 
 
 > The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.  
 
-| **Index**           | IDX01                                  |
+| **Index**           | IDX11                                  |
 | ---                 | ---                                    |
-| **Relation**        | Relation where the index is applied    |
-| **Attribute**       | Attribute where the index is applied   |
-| **Type**            | B-tree, Hash, GiST or GIN              |
-| **Clustering**      | Clustering of the index                |
-| **Justification**   | Justification for the proposed index   |
-| `SQL code`                                                  ||
+| **Relation**        | Auction    |
+| **Attribute**       | name, description  |
+| **Type**            | GiST              |
+| **Clustering**      | No                |
+| **Justification**   | To enable full-text search features to look for auctions based on matching names or descriptions. The index type is GiST because the indexed fields are expected to change often.   |
+
+`SQL code` 
+```
+ALTER TABLE auction
+ADD COLUMN tsvectors TSVECTOR;
+
+CREATE FUNCTION auction_search_update() RETURNS TRIGGER AS $$
+BEGIN
+ IF TG_OP = 'INSERT' THEN
+        NEW.tsvectors = (
+         setweight(to_tsvector('english', NEW.name), 'A') ||
+         setweight(to_tsvector('english', NEW.description), 'B')
+        );
+ END IF;
+ IF TG_OP = 'UPDATE' THEN
+         IF (NEW.name <> OLD.name OR NEW.description <> OLD.description) THEN
+           NEW.tsvectors = (
+             setweight(to_tsvector('english', NEW.name), 'A') ||
+             setweight(to_tsvector('english', NEW.description), 'B')
+           );
+         END IF;
+ END IF;
+ RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER auction_search_update
+ BEFORE INSERT OR UPDATE ON auction
+ FOR EACH ROW
+ EXECUTE PROCEDURE auction_search_update();
+
+CREATE INDEX auction_search_idx ON auction USING GIST (tsvectors);
+
+```
+| **Index**           | IDX12                                  |
+| ---                 | ---                                    |
+| **Relation**        | User    |
+| **Attribute**       | username, firstName, lastName, description, email  |
+| **Type**            | GiST              |
+| **Clustering**      | No                |
+| **Justification**   | To enable full-text search features to look for users based on matching username, firstName, lastName, description or email. The index type is GiST because the indexed fields are expected to change often.
+
+`SQL code` 
+```
+ALTER TABLE user
+ADD COLUMN tsvectors TSVECTOR;
+CREATE FUNCTION user_search_update() RETURNS TRIGGER AS $$
+BEGIN
+ IF TG_OP = 'INSERT' THEN
+        NEW.tsvectors = (
+         setweight(to_tsvector('english', NEW.username), 'A') ||
+         setweight(to_tsvector('english', NEW.firstName), 'B') ||
+         setweight(to_tsvector('english', NEW.lastName), 'B') ||
+         setweight(to_tsvector('english', NEW.email), 'C') ||
+         setweight(to_tsvector('english', NEW.contact), 'C') 
+        );
+ END IF;
+ IF TG_OP = 'UPDATE' THEN
+         IF (NEW.username <> OLD.username OR NEW.firstName <> OLD.firstName OR NEW.lastName <> OLD.lastName OR NEW.description <> OLD.description OR NEW.email <> OLD.email) THEN
+           NEW.tsvectors = (
+         setweight(to_tsvector('english', NEW.username), 'A') ||
+         setweight(to_tsvector('english', NEW.firstName), 'B') ||
+         setweight(to_tsvector('english', NEW.lastName), 'B') ||
+         setweight(to_tsvector('english', NEW.email), 'C') ||
+         setweight(to_tsvector('english', NEW.contact), 'C') 
+           );
+         END IF;
+ END IF;
+ RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER user_search_update
+ BEFORE INSERT OR UPDATE ON user
+ FOR EACH ROW
+ EXECUTE PROCEDURE user_search_update();
+
+CREATE INDEX user_search_idx ON user USING GIST (tsvectors);
+```
 
 
 ### 3. Triggers
