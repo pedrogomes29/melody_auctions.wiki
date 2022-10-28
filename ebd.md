@@ -655,6 +655,21 @@ LIMIT 10;
 
 END TRANSACTION;
 ```
+| SQL Reference   | TRAN04 |
+| --------------- | ----------------------------------- |
+| Description     | stopping two bids at the same time
+| Justification   | If a user bids two values at the same time then we must ensure conflicts don't happen, which could cause users to end up with negative balances. |
+| Isolation level | SERIALIZABLE |
+```postgresql
+begin transaction;
+
+set transaction isolation level serializable;
+
+insert  into bid (id,userid, auctionid, value) values ($id,$userid, $auctionid, $bid_value);
+
+end transaction;
+```
+
 
 ## Annex A. SQL Code
 
