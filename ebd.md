@@ -601,7 +601,7 @@ END TRANSACTION;
 
 | SQL Reference   | TRAN02|
 | --------------- | ----------------------------------- |
-| Description     | full-text search auctions for "piano" and retrieve the number of results and up to 10 auctions
+| Description     | full-text search auctions and retrieve the number of results and up to 10 auctions
 | Justification   | In the middle of the transaction, the insertion or update of rows in the auction table can occur, which implies that the information retrieved in both selects is different, consequently resulting in a Phantom Read. According to SQL standard, the isolation level would need to be serializable. However, postgreSQL's repeatable read isolation level doesn't allow phantom reads to occur. It's READ ONLY because it only uses Selects. |
 | Isolation level | REPEATABLE READ READ ONLY |
 ```postgresql
@@ -611,7 +611,7 @@ SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;
 
 SELECT COUNT(*)
 FROM auction
-WHERE tsvectors @@ plainto_tsquery('english', 'piano');
+WHERE tsvectors @@ plainto_tsquery('english', $query);
 
 
  
@@ -623,8 +623,8 @@ SELECT CASE
     AS timeleft,
     auction.name AS productName,auction.currentprice + auction.minbiddif AS minBid,photo,category.name AS category
 FROM auction INNER JOIN category ON auction.categoryid = category.id
-WHERE tsvectors @@ plainto_tsquery('english', 'piano')
-ORDER BY ts_rank(tsvectors, plainto_tsquery('english', 'piano')) DESC
+WHERE tsvectors @@ plainto_tsquery('english', $query)
+ORDER BY ts_rank(tsvectors, plainto_tsquery('english', $query)) DESC
 LIMIT 10;
 
 
@@ -632,7 +632,7 @@ END TRANSACTION;
 ```
 | SQL Reference   | TRAN03 |
 | --------------- | ----------------------------------- |
-| Description     | full-text search users for "crissy" and retrieve the number of results and up to 10 users
+| Description     | full-text search users and retrieve the number of results and up to 10 users
 | Justification   | In the middle of the transaction, the insertion or update of rows in the authenticateduser table can occur, which implies that the information retrieved in both selects is different, consequently resulting in a Phantom Read. According to SQL standard, the isolation level would need to be serializable. However, postgreSQL's repeatable read isolation level doesn't allow phantom reads to occur. It's READ ONLY because it only uses Selects. |
 | Isolation level | REPEATABLE READ READ ONLY |
 ```postgresql
@@ -642,14 +642,14 @@ SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;
 
 SELECT COUNT(*)
 FROM authenticateduser
-WHERE tsvectors @@ plainto_tsquery('english', 'crissy');
+WHERE tsvectors @@ plainto_tsquery('english', $query);
 
 
  
 SELECT username,firstname ,lastname ,photo 
 FROM authenticateduser
-WHERE tsvectors @@ plainto_tsquery('english', 'crissy')
-ORDER BY ts_rank(tsvectors, plainto_tsquery('english', 'crissy')) DESC
+WHERE tsvectors @@ plainto_tsquery('english', $query)
+ORDER BY ts_rank(tsvectors, plainto_tsquery('english', $query)) DESC
 LIMIT 10;
 
 
