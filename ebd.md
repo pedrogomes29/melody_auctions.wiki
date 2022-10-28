@@ -493,7 +493,7 @@ $function$
 
 | **Trigger**      | TRIGGER07                          |
 | ---              | ---                                    |
-| **Description**  | When a new bid is added, the current price of the auction needs to be updated  |
+| **Description**  | When a new bid is added, the current price and last bid date of the auction needs to be updated  |
 | `SQL code` 
 ```
 CREATE OR REPLACE FUNCTION public.update_current_price()
@@ -501,7 +501,7 @@ CREATE OR REPLACE FUNCTION public.update_current_price()
  LANGUAGE plpgsql
 AS $function$
 	BEGIN
-		update auction set currentprice = new.value where auction.id = new.auctionid;
+		update auction set currentprice = new.value, lastbiddate =new.biddate where auction.id = new.auctionid;
 		return new;
 	END;
 $function$
@@ -568,6 +568,34 @@ AS $function$
 $function$
 ;
 ```
+
+
+| **Trigger**      | TRIGGER10                       |
+| ---              | ---                                    |
+| **Description**  |  Cannot bid on an auction that you are the last person to bid. |
+| `SQL code` 
+```
+CREATE OR REPLACE FUNCTION public.same_bidder()
+	RETURNS trigger
+	LANGUAGE plpgsql
+AS $function$
+	BEGIN
+		if (select userid  from bid where new.auctionid = auctionid order by value desc limit 1) = new.userid then 
+		raise exception 'Cannot bid on an auction that you are the last person to bid';
+		end if;
+		return new;
+	END;
+$function$
+;
+
+create trigger same_bidder before
+insert
+    or
+update
+    on
+    public.bid for each row execute procedure same_bidder()
+```
+
 ---
 
 ### 4. Transactions
