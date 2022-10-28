@@ -549,6 +549,25 @@ END
 $function$
 ;
 ```
+
+| **Trigger**      | TRIGGER09                       |
+| ---              | ---                                    |
+| **Description**  |  An auction can only be deleted when no one bidded on it. |
+| `SQL code` 
+```
+CREATE OR REPLACE FUNCTION public.delete_auction()
+ RETURNS trigger
+ LANGUAGE plpgsql
+AS $function$
+	BEGIN
+	if exists(select * from bid where auctionid = old.id) then 
+			RAISE EXCEPTION 'Cannot erase an auction that people have bidded on';
+		end if;
+		return old;
+	END;
+$function$
+;
+```
 ---
 
 ### 4. Transactions
