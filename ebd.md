@@ -49,6 +49,7 @@
 | R15                | auction_ended_notification(__notificationId__->notification,auctionId->auction)
 | R16                | auction_canceled_notification(__notificationId__->notification,auctionId->auction)
 
+We used E/R for the Notifications (since there is a large number of subclasses), object-oriented for Users (since the generalization is disjoint) and use Nulls for Auctions (since there is only one subclass which has few attributes)
 
 ### 2. Domains
 
