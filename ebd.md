@@ -56,7 +56,7 @@
 
 | Domain Name | Domain Specification           |
 | ----------- | ------------------------------ |
-| Now| DATE DEFAULT [CURRENT_TIME_STAMP      ]
+| Now| DATE DEFAULT CURRENT_TIME_STAMP      
 
 ### 3. Schema validation
 
