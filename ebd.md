@@ -4,7 +4,7 @@
 
 ## A4: Conceptual Data Model
 
-> Brief presentation of the artefact goals.
+> This artefact is the basic architecture model of the data base, which we will follow while developing the project.
 
 ### 1. Class diagram
 
@@ -25,7 +25,7 @@
 
 ## A5: Relational Schema, validation and schema refinement
 
-> Brief presentation of the artefact goals.
+> This artefact contains the relational schema, as well as the dependencies induced by it and other factors which will be important for us to understand the impact of fields and its changes in the database
 
 ## 1. Relational Schema
 
@@ -190,7 +190,7 @@
 
 ## A6: Indexes, triggers, transactions and database population
 
-> Brief presentation of the artefact goals.
+> Includes the triggers, indexes and transactions, so we prevent undesirable effects in the database and we can also improve some efficiency using indexes.
 
 ### 1. Database Workload
  
