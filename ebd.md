@@ -68,7 +68,6 @@
 | FD0101          | id → {firstName, lastName, username, password, email, photo, description, contact } |
 | FD0102          | username → {id,firstName, lastName, password, email, photo, description, contact } |
 | FD0103          | email → {id, firstName, lastName,username, password, photo, description, contact} |
-| ...             | ...                |
 | **NORMAL FORM** | BCNF               |
 
 | **TABLE R02**   | authenticated_user  |
@@ -78,7 +77,6 @@
 | FD0101          | id → {firstName, lastName, username, password, email, photo, description, contact, balance } |
 | FD0102          | username → {id,firstName, lastName, password, email, photo, description, contact, balance } |
 | FD0103          | email → {id, firstName, lastName,username, password, photo, description, contact, balance } |
-| ...             | ...                |
 | **NORMAL FORM** | BCNF               |
 
 | **TABLE R03**   | report  |
@@ -86,7 +84,6 @@
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |       |
 | FD0101          |       id →  {text NN,date NN, reportStateID, reported, reporter}          |
-| ...             | ...                |
 | **NORMAL FORM** | BCNF               |
 
 | **TABLE R04**   | auction  |
@@ -94,7 +91,6 @@
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |       |
 | FD0101          |       id →  {name, startDate, startPrice, currentPrice, lastBidDate, minBidDif, photo, description,ownerID,categoryID, ManufactorId, endDate,winnerId}          |
-| ...             | ...                |
 | **NORMAL FORM** | BCNF               |
 
 | **TABLE R05**   | review  |
@@ -102,7 +98,6 @@
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |       |
 | FD0101          |       id → {reviewerID, reviewedID, date, comment, rating}|
-| ...             | ...                |
 | **NORMAL FORM** | BCNF               |
 
 | **TABLE R06**   | category  |
@@ -111,7 +106,6 @@
 | **Functional Dependencies:** |       |
 | FD0101          |       id → {name}  |
 | FD0102          |       name → {o}  |
-| ...             | ...                |
 | **NORMAL FORM** | BCNF               |
 
 | **TABLE R07**   | manufactor               |
