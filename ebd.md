@@ -356,7 +356,7 @@ CREATE INDEX user_search_idx ON user USING GIST (tsvectors);
 | `SQL code`       |
 
 ```sql
-CREATE OR REPLACE FUNCTION public.owner_auction()
+CREATE OR REPLACE FUNCTION owner_auction()
  RETURNS trigger
  LANGUAGE plpgsql
 AS $function$
@@ -377,7 +377,8 @@ $function$
 | `SQL code`                                             || 
 
 ```sql
-CREATE OR REPLACE FUNCTION public.min_bid_diff()
+
+CREATE OR REPLACE FUNCTION min_bid_diff()
  RETURNS trigger
  LANGUAGE plpgsql
 AS $function$
@@ -399,6 +400,10 @@ begin
 END
 $function$
 ;
+
+create trigger min_bid_diff before
+insert or update on
+    bid for each row execute procedure min_bid_diff();
 ```
 
 
@@ -407,7 +412,7 @@ $function$
 | **Description**  | One authenticated user cannot report another authenticaded user more than once  |
 | `SQL code`       
 ```sql
-CREATE OR REPLACE FUNCTION public.one_report()
+CREATE OR REPLACE FUNCTION one_report()
  RETURNS trigger
  LANGUAGE plpgsql
 AS $function$
@@ -419,6 +424,10 @@ AS $function$
 	END;
 $function$
 ;
+
+create trigger one_report before
+insert or update on
+    report for each row execute procedure one_report();
 ```
 
 | **Trigger**      | TRIGGER04                           |
@@ -426,18 +435,22 @@ $function$
 | **Description**  | The user must have a superior balance than the amount they are trying to bid  |
 | `SQL code` 
 ```sql
-CREATE OR REPLACE FUNCTION public.must_have_balance()
+CREATE OR REPLACE FUNCTION must_have_balance()
  RETURNS trigger
  LANGUAGE plpgsql
 AS $function$
 	BEGIN
-		if EXISTS (select * from authenticateduser where new.userid = id and new.value > balance) then 
+		if EXISTS (select * from authenticated_user where new.userid = id and new.value > balance) then 
 		raise exception 'Insuficient balance to bid that value';
 		end if;
 		return new;
 	END;
 $function$
 ;
+
+create trigger check_balance before
+insert or update on
+    bid for each row execute procedure must_have_balance();
 ```
 
 | **Trigger**      | TRIGGER05                          |
@@ -446,7 +459,7 @@ $function$
 | `SQL code` 
 
 ```sql
-CREATE OR REPLACE FUNCTION public.bid_already_won()
+CREATE OR REPLACE FUNCTION bid_already_won()
  RETURNS trigger
  LANGUAGE plpgsql
 AS $function$
@@ -458,6 +471,10 @@ AS $function$
 	END;
 $function$
 ;
+
+create trigger already_won before
+insert or update on
+    bid for each row execute procedure bid_already_won();
 ```
 
 | **Trigger**      | TRIGGER06                          |
@@ -465,7 +482,7 @@ $function$
 | **Description**  | When a bid is added to an auction, the balance of the the person who was winning is retrieved to them and the balance of the person who made the bid is reduced  |
 | `SQL code` 
 ```sql
-CREATE OR REPLACE FUNCTION public.update_balance()
+CREATE OR REPLACE FUNCTION update_balance()
  RETURNS trigger
  LANGUAGE plpgsql
 AS $function$
@@ -477,15 +494,20 @@ begin
 		
 		select userid , value  from bid  where NEW.auctionID = bid.auctionID and new.id != bid.id order by value desc
 				into last_bidder, last_price;
+			
 		if last_bidder is not null then
-			update authenticateduser set balance = (balance+last_price) where id=last_bidder;
-			update authenticateduser set balance = (balance-new.value) where id=new.userid;
+			update authenticated_user set balance = (balance+last_price) where id=last_bidder;
+			
 		end if;
-	
+		update authenticated_user set balance = (balance-new.value) where id=new.userid;
         RETURN NEW;
 END
 $function$
 ;
+
+create trigger update_balance after
+insert or update on
+    bid for each row execute procedure update_balance();
 ```
 
 | **Trigger**      | TRIGGER07                          |
@@ -493,7 +515,7 @@ $function$
 | **Description**  | When a new bid is added, the current price and last bid date of the auction needs to be updated  |
 | `SQL code` 
 ```sql
-CREATE OR REPLACE FUNCTION public.update_current_price()
+CREATE OR REPLACE FUNCTION update_current_price()
  RETURNS trigger
  LANGUAGE plpgsql
 AS $function$
@@ -503,6 +525,10 @@ AS $function$
 	END;
 $function$
 ;
+
+create trigger update_current_price after
+insert or update on
+    bid for each row execute procedure update_current_price();
 ```
 
 | **Trigger**      | TRIGGER08                       |
@@ -510,7 +536,7 @@ $function$
 | **Description**  |  When an update occurs in the auction relation we check if the auction has a winner, if thats true we update the owner balance. |
 | `SQL code` 
 ```sql
-CREATE OR REPLACE FUNCTION public.update_owner_balance()
+CREATE OR REPLACE FUNCTION update_owner_balance()
  RETURNS trigger
  LANGUAGE plpgsql
 AS $function$
@@ -520,7 +546,7 @@ declare
 	last_bidder int4;
 begin
 	
-		if new.winnerid is null then
+		if (NEW.winnerid IS NULL OR NEW.winnerid=OLD.winnerid) then
 			return new;
 		end if;
 		
@@ -533,7 +559,7 @@ begin
 		else
 			select bid.userid  from bid where bid.auctionid = new.id and bid.value = winvalue into last_bidder;
 			if last_bidder is not null then
-				update authenticateduser  set balance  = (balance+ winvalue)
+				update authenticated_user  set balance  = (balance+ winvalue)
 						where id=new.ownerid;
 			else
 				raise exception 'Auction already has a winner';
@@ -545,6 +571,9 @@ begin
 END
 $function$
 ;
+
+create trigger update_owner_balance before
+update on auction for each row execute procedure update_owner_balance();
 ```
 
 | **Trigger**      | TRIGGER09                       |
@@ -552,7 +581,8 @@ $function$
 | **Description**  |  An auction can only be deleted when no one bidded on it. |
 | `SQL code` 
 ```sql
-CREATE OR REPLACE FUNCTION public.delete_auction()
+
+CREATE OR REPLACE FUNCTION delete_auction()
  RETURNS trigger
  LANGUAGE plpgsql
 AS $function$
@@ -564,6 +594,11 @@ AS $function$
 	END;
 $function$
 ;
+
+
+create trigger cancel_auction before
+delete on
+    auction for each row execute procedure delete_auction();
 ```
 
 
@@ -572,9 +607,9 @@ $function$
 | **Description**  |  Cannot bid on an auction that you are the last person to bid. |
 | `SQL code` 
 ```sql
-CREATE OR REPLACE FUNCTION public.same_bidder()
-	RETURNS trigger
-	LANGUAGE plpgsql
+CREATE OR REPLACE FUNCTION same_bidder()
+ RETURNS trigger
+ LANGUAGE plpgsql
 AS $function$
 	BEGIN
 		if (select userid  from bid where new.auctionid = auctionid order by value desc limit 1) = new.userid then 
@@ -585,12 +620,10 @@ AS $function$
 $function$
 ;
 
+    
 create trigger same_bidder before
-insert
-    or
-update
-    on
-    public.bid for each row execute procedure same_bidder()
+insert or update on
+    bid for each row execute procedure same_bidder();
 ```
 
 ---
