@@ -33,12 +33,12 @@
 | ------------------ | ------------------------------------------------ |
 | R01                | admin(__id__, firstName NN, lastName NN, username UK NN, password NN, email UK NN, photo, description, contact)                     |
 | R02                | authenticated_user(__id__, firstName NN, lastName NN, username UK NN, password NN, email UK NN, photo, description, contact, balance NN CK balance>0)
-| R03                | report(__id__,text NN,date NN, reportStateID -> report_stateNN, reported -> authenticated_user, reporter -> authenticated_user)
+| R03                | report(__id__,reporttext NN, reportdate NN, reportstateID -> report_stateNN, reportedid -> authenticated_user, reporterid -> authenticated_user)
 | R04                | auction(__id__, name NN, startDate NN, startPrice CK startPrice>=0 NN, currentPrice, lastBidDate,minBidDif CK minBid>=0,photo,description, CK currentPrice>= startPrice,CK lastBidDate>= startDate,ownerID ->authenticated_user NN,categoryID -> category ,ManufactorId->manufactor ,endDate,winnerId->authenticated_user, CK endDate>=startDate)
 | R05                | review (__id__, reviewerID -> authenticated_userNN, reviewedID -> authenticated_user NN,date NN DF Today, comment,rating NN CK 0<=rating<=5 ) 
 | R06                | category(__id__, name UK NN) |
 | R07                | manufactor (__id__,name UK NN ) | 
-| R08                | bid (__id__,userID -> authenticated_user NN, auctionID-> auction NN, value NN CK value>=0, date NN DF Today) |
+| R08                | bid (__id__,userID -> authenticated_user NN, auctionID-> auction NN, value NN CK value>=0, biddate NN DF Today) |
 | R09                | follow(__auctionId__ -> auction ,__user__ ->authenticated_user) |
 | R10                | report_state(__id__,state UK NN)
 | R11                | message(__id__,authenticatedUserId -> authenticated_user NN, auctionId -> auction NN, text NN, date NN)
@@ -48,13 +48,245 @@
 | R15                | auction_ended_notification(__notificationId__->notification,auctionId->auction)
 | R16                | auction_canceled_notification(__notificationId__->notification,auctionId->auction)
 
+```sql
+-- ----------------------------------------------------------
+-- CREATE TABLES
+-- ----------------------------------------------------------
+
+Drop table if exists "admin" cascade;
+
+CREATE TABLE "admin" (
+	id serial4 NOT NULL,
+	firstname varchar(20) NOT NULL,
+	lastname varchar(20) NOT NULL,
+	username varchar(25) NOT NULL,
+	"password" varchar(100) NOT NULL,
+	email varchar(30) NOT NULL,
+	photo varchar(100) NULL,
+	description varchar(200) NULL,
+	contact varchar(15) NULL,
+	CONSTRAINT admin_email_key UNIQUE (email),
+	CONSTRAINT admin_pkey PRIMARY KEY (id),
+	CONSTRAINT admin_username_key UNIQUE (username)
+);
+
+
+Drop TABLE if exists authenticated_user cascade;
+
+CREATE TABLE authenticated_user (
+	id serial4 NOT NULL,
+	firstname varchar(20) NULL,
+	lastname varchar(20) NULL,
+	username varchar(25) NULL,
+	"password" varchar(100) NULL,
+	email varchar(30) NULL,
+	photo varchar(100) NULL,
+	description varchar(200) NULL,
+	contact varchar(15) NULL,
+	balance int NULL,
+	tsvectors tsvector NULL,
+	CONSTRAINT authenticateduser_balance_check CHECK ((balance >= 0)),
+	CONSTRAINT authenticateduser_pkey PRIMARY KEY (id)
+);
+CREATE INDEX user_search_idx ON authenticated_user USING gist (tsvectors);
+
+Drop TABLE if exists category cascade;
+
+CREATE TABLE category (
+	id serial4 NOT NULL,
+	"name" varchar(50) NOT NULL,
+	CONSTRAINT category_name_key UNIQUE (name),
+	CONSTRAINT category_pkey PRIMARY KEY (id)
+);
+
+
+Drop TABLE if exists manufactor cascade;
+
+CREATE TABLE manufactor (
+	id serial4 NOT NULL,
+	"name" varchar(50) NOT NULL,
+	CONSTRAINT manufactor_name_key UNIQUE (name),
+	CONSTRAINT manufactor_pkey PRIMARY KEY (id)
+);
+
+
+
+Drop TABLE if exists notification cascade;
+
+CREATE TABLE notification (
+	id serial4 NOT NULL,
+	"date" date NOT NULL,
+	beenread bool NULL DEFAULT false,
+	CONSTRAINT notification_pkey PRIMARY KEY (id)
+);
+
+
+Drop TABLE if exists report_state cascade;
+
+CREATE TABLE report_state (
+	id serial4 NOT NULL,
+	state varchar(50) NOT NULL,
+	CONSTRAINT reportstate_pkey PRIMARY KEY (id),
+	CONSTRAINT reportstate_state_key UNIQUE (state)
+);
+
+
+Drop TABLE if exists auction cascade;
+
+CREATE TABLE auction (
+	id serial4 NOT NULL,
+	"name" varchar(50) NOT NULL,
+	startdate timestamp NOT NULL,
+	startprice float8 NOT NULL,
+	currentprice float8 NULL,
+	lastbiddate timestamp NULL,
+	minbiddif float8 NULL,
+	photo varchar(100) NULL,
+	description text NULL,
+	ownerid int4 NOT NULL,
+	categoryid int4 NOT NULL,
+	manufactorid int4 NOT NULL,
+	enddate timestamp NOT NULL,
+	winnerid int4 NULL,
+	tsvectors tsvector NULL,
+	CONSTRAINT auction_check CHECK ((currentprice >= startprice)),
+	CONSTRAINT auction_check1 CHECK ((lastbiddate >= startdate)),
+	CONSTRAINT auction_check2 CHECK ((enddate >= startdate)),
+	CONSTRAINT auction_minbiddif_check CHECK ((minbiddif >= (0)::double precision)),
+	CONSTRAINT auction_pkey PRIMARY KEY (id),
+	CONSTRAINT auction_startprice_check CHECK ((startprice >= (0)::double precision)),
+	CONSTRAINT auction_categoryid_fkey FOREIGN KEY (categoryid) REFERENCES category(id),
+	CONSTRAINT auction_manufactorid_fkey FOREIGN KEY (manufactorid) REFERENCES manufactor(id),
+	CONSTRAINT auction_ownerid_fkey FOREIGN KEY (ownerid) REFERENCES authenticated_user(id),
+	CONSTRAINT auction_winnerid_fkey FOREIGN KEY (winnerid) REFERENCES authenticated_user(id)
+);
+CREATE INDEX auction_price ON auction USING btree (currentprice);
+CREATE INDEX auction_search_idx ON auction USING gist (tsvectors);
+
+
+Drop TABLE if exists auction_canceled_notification cascade;
+
+CREATE TABLE auction_canceled_notification (
+	notificationid int4 NOT NULL,
+	auctionid int4 NOT NULL,
+	CONSTRAINT auctioncancelednotification_pkey PRIMARY KEY (notificationid),
+	CONSTRAINT auctioncancelednotification_auctionid_fkey FOREIGN KEY (auctionid) REFERENCES auction(id),
+	CONSTRAINT auctioncancelednotification_notificationid_fkey FOREIGN KEY (notificationid) REFERENCES authenticated_user(id)
+);
+
+Drop TABLE if exists auction_ended_notification cascade;
+
+CREATE TABLE auction_ended_notification (
+	notificationid int4 NOT NULL,
+	auctionid int4 NOT NULL,
+	CONSTRAINT auctionendednotification_pkey PRIMARY KEY (notificationid),
+	CONSTRAINT auctionendednotification_auctionid_fkey FOREIGN KEY (auctionid) REFERENCES auction(id),
+	CONSTRAINT auctionendednotification_notificationid_fkey FOREIGN KEY (notificationid) REFERENCES authenticated_user(id)
+);
+
+
+Drop TABLE if exists auction_ending_notification cascade;
+
+CREATE TABLE auction_ending_notification (
+	notificationid int4 NOT NULL,
+	auctionid int4 NOT NULL,
+	CONSTRAINT auctionendingnotification_pkey PRIMARY KEY (notificationid),
+	CONSTRAINT auctionendingnotification_auctionid_fkey FOREIGN KEY (auctionid) REFERENCES auction(id),
+	CONSTRAINT auctionendingnotification_notificationid_fkey FOREIGN KEY (notificationid) REFERENCES authenticated_user(id)
+);
+
+
+Drop TABLE if exists bid cascade;
+
+CREATE TABLE bid (
+	id serial4 NOT NULL,
+	userid int4 NOT NULL,
+	auctionid int4 NOT NULL,
+	value float8 NOT NULL,
+	biddate timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	CONSTRAINT bid_pkey PRIMARY KEY (id),
+	CONSTRAINT bid_value_check CHECK ((value >= (0)::double precision)),
+	CONSTRAINT bid_auctionid_fkey FOREIGN KEY (auctionid) REFERENCES auction(id),
+	CONSTRAINT bid_userid_fkey FOREIGN KEY (userid) REFERENCES authenticated_user(id)
+);
+
+
+Drop TABLE if exists bid_notification cascade;
+
+CREATE TABLE bid_notification (
+	notificationid int4 NOT NULL,
+	bidid int4 NOT NULL,
+	CONSTRAINT bidnotification_pkey PRIMARY KEY (notificationid),
+	CONSTRAINT bidnotification_bidid_fkey FOREIGN KEY (bidid) REFERENCES bid(id),
+	CONSTRAINT bidnotification_notificationid_fkey FOREIGN KEY (notificationid) REFERENCES notification(id)
+);
+
+
+Drop TABLE if exists follow cascade;
+
+CREATE TABLE follow (
+	userid int4 NOT NULL,
+	auctionid int4 NOT NULL,
+	CONSTRAINT follow_pkey PRIMARY KEY (userid, auctionid),
+	CONSTRAINT follow_auctionid_fkey FOREIGN KEY (auctionid) REFERENCES auction(id),
+	CONSTRAINT follow_userid_fkey FOREIGN KEY (userid) REFERENCES authenticated_user(id)
+);
+
+Drop TABLE if exists message cascade;
+
+CREATE TABLE message (
+	id serial4 NOT NULL,
+	authenticateduserid int4 NOT NULL,
+	auctionid int4 NOT NULL,
+	"text" text NULL,
+	"date" timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	CONSTRAINT message_pkey PRIMARY KEY (id),
+	CONSTRAINT message_auctionid_fkey FOREIGN KEY (auctionid) REFERENCES auction(id),
+	CONSTRAINT message_authenticateduserid_fkey FOREIGN KEY (authenticateduserid) REFERENCES authenticated_user(id)
+);
+
+
+Drop TABLE if exists report cascade;
+
+CREATE TABLE report (
+	id serial4 NOT NULL,
+	reporttext varchar(500) NOT NULL,
+	reportdate date NOT NULL,
+	reportstateid int4 NOT NULL,
+	reportedid int4 NOT NULL,
+	reporterid int4 NOT NULL,
+	CONSTRAINT report_pkey PRIMARY KEY (id),
+	CONSTRAINT report_reportedid_fkey FOREIGN KEY (reportedid) REFERENCES authenticated_user(id),
+	CONSTRAINT report_reporterid_fkey FOREIGN KEY (reporterid) REFERENCES authenticated_user(id),
+	CONSTRAINT report_reportstateid_fkey FOREIGN KEY (reportstateid) REFERENCES report_state(id)
+);
+
+
+Drop TABLE if exists review cascade;
+
+CREATE TABLE review (
+	id serial4 NOT NULL,
+	reviewerid int4 NOT NULL,
+	reviewedid int4 NOT NULL,
+	reviewdate date NOT NULL DEFAULT CURRENT_DATE,
+	"comment" varchar(250) NULL,
+	rating int4 NOT NULL,
+	CONSTRAINT review_pkey PRIMARY KEY (id),
+	CONSTRAINT review_rating_check CHECK (((0 < rating) AND (rating <= 5))),
+	CONSTRAINT review_reviewedid_fkey FOREIGN KEY (reviewedid) REFERENCES authenticated_user(id),
+	CONSTRAINT review_reviewerid_fkey FOREIGN KEY (reviewerid) REFERENCES authenticated_user(id)
+);
+
+
+```
+
 ### 2. Domains
 
 > The specification of additional domains can also be made in a compact form, using the notation:
 
 | Domain Name | Domain Specification           |
 | ----------- | ------------------------------ |
-| Today	      | DATE DEFAULT CURRENT_DATE      |
+| Today	      | DATE DEFAULT CURRENT_TIME_STAMP      |
 
 
 ### 3. Schema validation
@@ -83,7 +315,7 @@
 | --------------  | ---                |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |       |
-| FD0101          |       id →  {text NN,date NN, reportStateID, reported, reporter}          |
+| FD0101          |       id →  {reporttext NN, reportdate NN, reportStateID, reportedid, reporterid}          |
 | **NORMAL FORM** | BCNF               |
 
 | **TABLE R04**   | auction  |
@@ -121,7 +353,7 @@
 | --------------  | ---                |
 | **Keys**        | { id }             |
 | **Functional Dependencies:**|        |
-| FD0901          | id → {userID, auctionID, value, date}  |
+| FD0901          | id → {userID, auctionID, value, biddate}  |
 | **NORMAL FORM** | BCNF               |
 
 | **TABLE R09**   | follow               |
@@ -182,6 +414,7 @@
 | **Functional Dependencies:**|        |
 | FD01701          | notificationId → {auctionId}  |
 | **NORMAL FORM** | BCNF               |
+
 
 ---
 
