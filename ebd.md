@@ -11,7 +11,8 @@
 > UML class diagram containing the classes, associations, multiplicity and roles.  
 > For each class, the attributes, associations and constraints are included in the class diagram.
 
-![Database](uploads/135c7f3d1dbe0910ff402e12b764c4f4/Database.png)
+![Database](uploads/b5ef0692e90bb007bd047916dfa34bd4/Database2.png)|
+
 ## 2. Additional Business Rules
 1. Password must have at least 8 characters and contain 1 uppercase 1, lowercase and 1 number 
 2. The added bid must be at least 'minBidDiff' greater than the previous one and its date must be later than the previous bid of that auction.
@@ -55,8 +56,7 @@
 
 | Domain Name | Domain Specification           |
 | ----------- | ------------------------------ |
-| Today	      | DATE DEFAULT CURRENT_TIME_STAMP      |
-
+| Now| DATE DEFAULT [CURRENT_TIME_STAMP      ]
 
 ### 3. Schema validation
 
