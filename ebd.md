@@ -39,7 +39,7 @@
 | R06                | category(__id__, name UK NN) |
 | R07                | manufactor (__id__,name UK NN ) | 
 | R08                | bid (__id__,userID -> authenticated_user NN, auctionID-> auction NN, value NN CK value>=0, date NN DF Today) |
-| R09                | follow(__id__, auctionId -> auction ,user ->authenticated_user) |
+| R09                | follow(__auctionId__ -> auction ,__user__ ->authenticated_user) |
 | R10                | report_state(__id__,state UK NN)
 | R11                | message(__id__,authenticatedUserId -> authenticated_user NN, auctionId -> auction NN, text NN, date NN)
 | R12                | notification(__id__,date NN,beenRead DEFAULT False)
@@ -270,7 +270,7 @@
 | **Justification**   | To enable full-text search features to look for auctions based on matching names or descriptions. The index type is GiST because the indexed fields are expected to change often.   |
 
 `SQL code` 
-```
+```sql
 ALTER TABLE auction
 ADD COLUMN tsvectors TSVECTOR;
 
@@ -311,7 +311,7 @@ CREATE INDEX auction_search_idx ON auction USING GIST (tsvectors);
 | **Justification**   | To enable full-text search features to look for users based on matching username, firstName, lastName, description or email. The index type is GiST because the indexed fields are expected to change often.
 
 `SQL code` 
-```
+```sql
 ALTER TABLE user
 ADD COLUMN tsvectors TSVECTOR;
 CREATE FUNCTION user_search_update() RETURNS TRIGGER AS $$
@@ -358,7 +358,7 @@ CREATE INDEX user_search_idx ON user USING GIST (tsvectors);
 | **Description**  | The owner of an auction cannot bid in its own auction. |
 | `SQL code`       |
 
-```
+```sql
 CREATE OR REPLACE FUNCTION public.owner_auction()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -379,7 +379,7 @@ $function$
 | **Description**  | The added bid must be at least 'minBidDiff' greater than the previous one and its date must be later than the previous bid of that auction. |
 | `SQL code`                                             || 
 
-```
+```sql
 CREATE OR REPLACE FUNCTION public.min_bid_diff()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -409,7 +409,7 @@ $function$
 | ---              | ---                                    |
 | **Description**  | One authenticated user cannot report another authenticaded user more than once  |
 | `SQL code`       
-```
+```sql
 CREATE OR REPLACE FUNCTION public.one_report()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -428,7 +428,7 @@ $function$
 | ---              | ---                                    |
 | **Description**  | The user must have a superior balance than the amount they are trying to bid  |
 | `SQL code` 
-```
+```sql
 CREATE OR REPLACE FUNCTION public.must_have_balance()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -448,7 +448,7 @@ $function$
 | **Description**  | The user cannot bid on an auction already won.  |
 | `SQL code` 
 
-```
+```sql
 CREATE OR REPLACE FUNCTION public.bid_already_won()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -467,7 +467,7 @@ $function$
 | ---              | ---                                    |
 | **Description**  | When a bid is added to an auction, the balance of the the person who was winning is retrieved to them and the balance of the person who made the bid is reduced  |
 | `SQL code` 
-```
+```sql
 CREATE OR REPLACE FUNCTION public.update_balance()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -495,7 +495,7 @@ $function$
 | ---              | ---                                    |
 | **Description**  | When a new bid is added, the current price and last bid date of the auction needs to be updated  |
 | `SQL code` 
-```
+```sql
 CREATE OR REPLACE FUNCTION public.update_current_price()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -512,7 +512,7 @@ $function$
 | ---              | ---                                    |
 | **Description**  |  When an update occurs in the auction relation we check if the auction has a winner, if thats true we update the owner balance. |
 | `SQL code` 
-```
+```sql
 CREATE OR REPLACE FUNCTION public.update_owner_balance()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -554,7 +554,7 @@ $function$
 | ---              | ---                                    |
 | **Description**  |  An auction can only be deleted when no one bidded on it. |
 | `SQL code` 
-```
+```sql
 CREATE OR REPLACE FUNCTION public.delete_auction()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -574,7 +574,7 @@ $function$
 | ---              | ---                                    |
 | **Description**  |  Cannot bid on an auction that you are the last person to bid. |
 | `SQL code` 
-```
+```sql
 CREATE OR REPLACE FUNCTION public.same_bidder()
 	RETURNS trigger
 	LANGUAGE plpgsql
@@ -607,7 +607,7 @@ update
 | Description     | Get number of active auctions as well as up to 10 active auctions
 | Justification   | In the middle of the transaction, the insertion of new rows in the auction table can occur, which implies that the information retrieved in both selects is different, consequently resulting in a Phantom Read. According to SQL standard, the isolation level would need to be serializable. However, postgreSQL's repeatable read isolation level doesn't allow phantom reads to occur. It's READ ONLY because it only uses Selects.  |
 | Isolation level | REPEATABLE READ READ ONLY |
-```postgresql
+```sql
 BEGIN TRANSACTION;
 
 SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;
@@ -632,7 +632,7 @@ END TRANSACTION;
 | Description     | full-text search auctions and retrieve the number of results and up to 10 auctions
 | Justification   | In the middle of the transaction, the insertion or update of rows in the auction table can occur, which implies that the information retrieved in both selects is different, consequently resulting in a Phantom Read. According to SQL standard, the isolation level would need to be serializable. However, postgreSQL's repeatable read isolation level doesn't allow phantom reads to occur. It's READ ONLY because it only uses Selects. |
 | Isolation level | REPEATABLE READ READ ONLY |
-```postgresql
+```sql
 BEGIN TRANSACTION;
 
 SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;
@@ -663,7 +663,7 @@ END TRANSACTION;
 | Description     | full-text search users and retrieve the number of results and up to 10 users
 | Justification   | In the middle of the transaction, the insertion or update of rows in the authenticateduser table can occur, which implies that the information retrieved in both selects is different, consequently resulting in a Phantom Read. According to SQL standard, the isolation level would need to be serializable. However, postgreSQL's repeatable read isolation level doesn't allow phantom reads to occur. It's READ ONLY because it only uses Selects. |
 | Isolation level | REPEATABLE READ READ ONLY |
-```postgresql
+```sql
 BEGIN TRANSACTION;
 
 SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;
@@ -688,7 +688,7 @@ END TRANSACTION;
 | Description     | stopping two bids at the same time
 | Justification   | If a user bids two values at the same time then we must ensure conflicts don't happen, which could cause users to end up with negative balances. |
 | Isolation level | SERIALIZABLE |
-```postgresql
+```sql
 begin transaction;
 
 set transaction isolation level serializable;
