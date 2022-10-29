@@ -368,6 +368,9 @@ AS $function$
 	END;
 $function$
 ;
+
+create trigger owner_auction before
+insert or update on bid for each row execute procedure owner_auction();
 ```
 
 
