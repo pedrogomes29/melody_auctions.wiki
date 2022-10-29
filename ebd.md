@@ -11,7 +11,7 @@
 > UML class diagram containing the classes, associations, multiplicity and roles.  
 > For each class, the attributes, associations and constraints are included in the class diagram.
 
-![Database2](uploads/e173bdce4c0649b4ff30adc6297f1fd5/Database2.png)
+![Database](uploads/dabc33b0641a907b15b4dc080d75deee/Database2.png)
 
 ## 2. Additional Business Rules
 1. Password must have at least 8 characters and contain 1 uppercase 1, lowercase and 1 number 
