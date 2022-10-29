@@ -11,7 +11,7 @@
 > UML class diagram containing the classes, associations, multiplicity and roles.  
 > For each class, the attributes, associations and constraints are included in the class diagram.
 
-![Database.drawio](uploads/cc303614c168dce0ef909d17340f5328/Database.drawio.png)
+![Database](uploads/135c7f3d1dbe0910ff402e12b764c4f4/Database.png)
 ## 2. Additional Business Rules
 1. Password must have at least 8 characters and contain 1 uppercase 1, lowercase and 1 number 
 2. The added bid must be at least 'minBidDiff' greater than the previous one and its date must be later than the previous bid of that auction.
