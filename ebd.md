@@ -132,9 +132,9 @@
 
 | **TABLE R09**   | follow               |
 | --------------  | ---                |
-| **Keys**        | {id}|
+| **Keys**        | {userId,auctionId}|
 | **Functional Dependencies:**|        |
-| FD1001          | id → {userId, auctionId}  |
+| FD1001          | {userId,auctionId} → {userId, auctionId}  |
 | **NORMAL FORM** | BCNF               |
 
 | **TABLE R10**   | report_state               |
