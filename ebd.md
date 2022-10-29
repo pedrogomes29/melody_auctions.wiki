@@ -32,7 +32,6 @@
 
 | Relation reference | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
-```markdown
 | R01                | admin(<ins>id</ins>, firstName __NN__, lastName __NN__, username __UK__ __NN__, password __NN__, email __UK__ __NN__, photo, description, contact)                     |
 | R02                | authenticated_user(<ins>id</ins>, firstName __NN__, lastName __NN__, username __UK__ __NN__, password __NN__, email __UK__ __NN__, photo, description, contact, balance __NN__ __CK__ balance>0)
 | R03                | report(<ins>id</ins>,reporttext __NN__, reportdate __NN__, reportstateID -> report_stateNN, reportedid -> authenticated_user, reporterid -> authenticated_user)
@@ -49,7 +48,6 @@
 | R14                | auction_ending_notification(<ins>notificationId</ins>->notification, auctionId->auction)
 | R15                | auction_ended_notification(<ins>notificationId</ins>->notification,auctionId->auction)
 | R16                | auction_canceled_notification(<ins>notificationId</ins>->notification,auctionId->auction)
-```
 
 We used E/R for the Notifications (since there is a large number of subclasses), object-oriented for Users (since the generalization is disjoint) and use Nulls for Auctions (since there is only one subclass which has few attributes)
 
