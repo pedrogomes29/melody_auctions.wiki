@@ -61,7 +61,7 @@
 
 > To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.  
 
-| **TABLE R01**   | Admin               |
+| **TABLE R01**   | admin               |
 | --------------  | ---                |
 | **Keys**        | { id }, {username}, { email }  |
 | **Functional Dependencies:** |       |
@@ -71,7 +71,7 @@
 | ...             | ...                |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R02**   | AuthenticatedUser  |
+| **TABLE R02**   | authenticated_user  |
 | --------------  | ---                |
 | **Keys**        | { id }, {username}, { email }  |
 | **Functional Dependencies:** |       |
@@ -81,7 +81,7 @@
 | ...             | ...                |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R03**   | Report  |
+| **TABLE R03**   | report  |
 | --------------  | ---                |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |       |
@@ -89,7 +89,7 @@
 | ...             | ...                |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R04**   | Auction  |
+| **TABLE R04**   | auction  |
 | --------------  | ---                |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |       |
@@ -97,7 +97,7 @@
 | ...             | ...                |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R05**   | Review  |
+| **TABLE R05**   | review  |
 | --------------  | ---                |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |       |
@@ -105,7 +105,7 @@
 | ...             | ...                |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R06**   | Category  |
+| **TABLE R06**   | category  |
 | --------------  | ---                |
 | **Keys**        | { id } , {name} |
 | **Functional Dependencies:** |       |
@@ -114,7 +114,7 @@
 | ...             | ...                |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R07**   | Manufactor               |
+| **TABLE R07**   | manufactor               |
 | --------------  | ---                |
 | **Keys**        | { id }, { name }   |
 | **Functional Dependencies:**|        |
@@ -123,21 +123,21 @@
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R08**   | Bid               |
+| **TABLE R08**   | bid               |
 | --------------  | ---                |
 | **Keys**        | { id }             |
 | **Functional Dependencies:**|        |
 | FD0901          | id → {userID, auctionID, value, date}  |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R09**   | Follow               |
+| **TABLE R09**   | follow               |
 | --------------  | ---                |
 | **Keys**        | {id}|
 | **Functional Dependencies:**|        |
 | FD1001          | id → {userId, auctionId}  |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R10**   | ReportState               |
+| **TABLE R10**   | report_state               |
 | --------------  | ---                |
 | **Keys**        | { id}, {state}    |
 | **Functional Dependencies:**|        |
@@ -145,7 +145,7 @@
 | FD1102          | state → {id}      |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R11**   | Message          |
+| **TABLE R11**   | message          |
 | --------------  | ---                |
 | **Keys**        | { id}            |
 | **Functional Dependencies:**|        |
@@ -153,7 +153,7 @@
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R12**   | Notification|
+| **TABLE R12**   | notification|
 | --------------  | ---                |
 | **Keys**        | {id}            |
 | **Functional Dependencies:**|        |
@@ -161,28 +161,28 @@
 | **NORMAL FORM** | BCNF               |
 
 
-| **TABLE R13**   | BidNotification               |
+| **TABLE R13**   | bid_notification               |
 | --------------  | ---                |
 | **Keys**        | { notificationId}              |
 | **Functional Dependencies:**|        |
 | FD01401          | notificationId → {bidId}  |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R14**   | AuctionEndingNotification |
+| **TABLE R14**   | auction_ending_notification |
 | --------------  | ---                |
 | **Keys**        | { notificationId}              |
 | **Functional Dependencies:**|        |
 | FD01501          | notificationId → {auctionId}  |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R15**   | AuctionEndedNotification |
+| **TABLE R15**   | auction_ended_notification |
 | --------------  | ---                |
 | **Keys**        | { notificationId}              |
 | **Functional Dependencies:**|        |
 | FD01601          | notificationId → {auctionId}  |
 | **NORMAL FORM** | BCNF               |
 
-| **TABLE R16**   | AuctionCanceledNotification |
+| **TABLE R16**   | auction_canceled_notification |
 | --------------  | ---                |
 | **Keys**        | { notificationId}              |
 | **Functional Dependencies:**|        |
@@ -203,22 +203,22 @@
 
 | **Relation reference** | **Relation Name** | **Order of magnitude**        | **Estimated growth** |
 | ------------------ | ------------- | ------------------------- | -------- |
-| R01                | Admin                         | 10    | 1/year
-| R02                | AuthenticatedUser             | 10k   | 100/day
-| R03                | Report                        | 1k    | 10/day
-| R04                | Auction                       | 10k   | 100/day
-| R05                | Review                        | 1k    | 10/day  
-| R06                | Category                      | 10    | 1/year  
-| R07                | Manufactor                    | 10    | 1/year
-| R08                | Bid                           | 100k  | 1K/day
-| R09                | Follow                        | 100k  | 1K/day
-| R10                | ReportState                   | 1     | ~0
-| R11                | Message                       | 1M    | 10k/day
-| R12                | Notification                  | 1M    | 10k/day
-| R13                | BidNotification               | 1M    | 10k/day 
-| R14                | AuctionEndingNotification     | 100k  | 1k/day
-| R15                | AuctionEndedNotification      | 100k  | 1k/day
-| R16                | AuctionCanceledNotification   | 100k  | 1k/day
+| R01                | admin                         | 10    | 1/year
+| R02                | authenticated_user             | 10k   | 100/day
+| R03                | report                        | 1k    | 10/day
+| R04                | auction                       | 10k   | 100/day
+| R05                | review                        | 1k    | 10/day  
+| R06                | category                      | 10    | 1/year  
+| R07                | manufactor                    | 10    | 1/year
+| R08                | bid                           | 100k  | 1K/day
+| R09                | follow                        | 100k  | 1K/day
+| R10                | report_state                   | 1     | ~0
+| R11                | message                       | 1M    | 10k/day
+| R12                | notification                  | 1M    | 10k/day
+| R13                | bid_notification               | 1M    | 10k/day 
+| R14                | auction_ending_notification     | 100k  | 1k/day
+| R15                | auction_ended_notification      | 100k  | 1k/day
+| R16                | auction_canceled_notification   | 100k  | 1k/day
 
 ### 2. Proposed Indices
 
@@ -228,7 +228,7 @@
 
 | **Index**           | IDX01                                  |
 | ---                 | ---                                    |
-| **Relation**        | Auction    |
+| **Relation**        | auction    |
 | **Attribute**       | currentprice   |
 | **Type**            | B-tree             |
 | **Cardinality**     | Attribute cardinality:  high |
@@ -238,7 +238,7 @@
 
 | **Index**           | IDX02                                  |
 | ---                 | ---                                    |
-| **Relation**        | Auction    |
+| **Relation**        | auction    |
 | **Attribute**       | idcategory   |
 | **Type**            | hash             |
 | **Cardinality**     | Attribute cardinality: low  |
@@ -248,7 +248,7 @@
 
 | **Index**           | IDX03                                  |
 | ---                 | ---                                    |
-| **Relation**        | Bid    |
+| **Relation**        | bid    |
 | **Attribute**       | auctionid   |
 | **Type**            | hash            |
 | **Cardinality**     | Attribute cardinality: high |
@@ -263,7 +263,7 @@
 
 | **Index**           | IDX11                                  |
 | ---                 | ---                                    |
-| **Relation**        | Auction    |
+| **Relation**        | auction    |
 | **Attribute**       | name, description  |
 | **Type**            | GiST              |
 | **Clustering**      | No                |
