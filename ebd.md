@@ -31,22 +31,22 @@
 
 | Relation reference | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
-| R01                | Admin(__id__, firstName NN, lastName NN, username UK NN, password NN, email UK NN, photo, description, contact)                     |
-| R02                | AuthenticatedUser(__id__, firstName NN, lastName NN, username UK NN, password NN, email UK NN, photo, description, contact, balance NN CK balance>0)
-| R03                | Report(__id__,text NN,date NN, reportStateID -> ReportState NN, reported -> AuthenticatedUser, reporter -> AuthenticatedUser)
-| R04                | Auction(__id__, name NN, startDate NN, startPrice CK startPrice>=0 NN, currentPrice, lastBidDate,minBidDif CK minBid>=0,photo,description, CK currentPrice>= startPrice,CK lastBidDate>= startDate,ownerID ->AuthenticatedUser NN,categoryID -> Category,ManufactorId->Manufactor,endDate,winnerId->AuthenticatedUser, CK endDate>=startDate)
-| R05                | Review (__id__, reviewerID -> AuthenticatedUser NN, reviewedID -> AuthenticatedUser NN,date NN DF Today, comment,rating NN CK 0<=rating<=5 ) 
-| R06                | Category(__id__, name UK NN) |
-| R07                | Manufactor (__id__,name UK NN ) | 
-| R08                | Bid (__id__,userID -> AuthenticatedUser NN, auctionID-> Auction NN, value NN CK value>=0, date NN DF Today) |
-| R09                | Follow(__id__, auctionId -> Auction,user ->AuthenticatedUser) |
-| R10                | ReportState(__id__,state UK NN)
-| R11                | Message(__id__,authenticatedUserId -> AuthenticatedUser NN, auctionId -> Auction NN, text NN, date NN)
-| R12                | Notification(__id__,date NN,beenRead DEFAULT False)
-| R13                | BidNotification(__notificationId__->Notification,bidId->Bid)
-| R14                | AuctionEndingNotification(__notificationId__->Notification,auctionId->Auction)
-| R15                | AuctionEndedNotification(__notificationId__->Notification,auctionId->Auction)
-| R16                | AuctionCanceledNotification(__notificationId__->Notification,auctionId->Auction)
+| R01                | admin(__id__, firstName NN, lastName NN, username UK NN, password NN, email UK NN, photo, description, contact)                     |
+| R02                | authenticated_user(__id__, firstName NN, lastName NN, username UK NN, password NN, email UK NN, photo, description, contact, balance NN CK balance>0)
+| R03                | report(__id__,text NN,date NN, reportStateID -> report_stateNN, reported -> authenticated_user, reporter -> authenticated_user)
+| R04                | auction(__id__, name NN, startDate NN, startPrice CK startPrice>=0 NN, currentPrice, lastBidDate,minBidDif CK minBid>=0,photo,description, CK currentPrice>= startPrice,CK lastBidDate>= startDate,ownerID ->authenticated_user NN,categoryID -> category ,ManufactorId->manufactor ,endDate,winnerId->authenticated_user, CK endDate>=startDate)
+| R05                | review (__id__, reviewerID -> authenticated_userNN, reviewedID -> authenticated_user NN,date NN DF Today, comment,rating NN CK 0<=rating<=5 ) 
+| R06                | category(__id__, name UK NN) |
+| R07                | manufactor (__id__,name UK NN ) | 
+| R08                | bid (__id__,userID -> authenticated_user NN, auctionID-> auction NN, value NN CK value>=0, date NN DF Today) |
+| R09                | follow(__id__, auctionId -> auction ,user ->authenticated_user) |
+| R10                | report_state(__id__,state UK NN)
+| R11                | message(__id__,authenticatedUserId -> authenticated_user NN, auctionId -> auction NN, text NN, date NN)
+| R12                | notification(__id__,date NN,beenRead DEFAULT False)
+| R13                | bid_notification(__notificationId__->notification ,bidId->bid )
+| R14                | auction_ending_notification(__notificationId__->notification, auctionId->auction)
+| R15                | auction_ended_notification(__notificationId__->notification,auctionId->auction)
+| R16                | auction_canceled_notification(__notificationId__->notification,auctionId->auction)
 
 ### 2. Domains
 
