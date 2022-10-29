@@ -304,7 +304,7 @@ CREATE INDEX auction_search_idx ON auction USING GIST (tsvectors);
 ```
 | **Index**           | IDX12                                  |
 | ---                 | ---                                    |
-| **Relation**        | User    |
+| **Relation**        | authenticateduser |
 | **Attribute**       | username, firstName, lastName, description, email  |
 | **Type**            | GiST              |
 | **Clustering**      | No                |
