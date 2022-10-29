@@ -35,7 +35,7 @@
 | R02                | authenticated_user(__id__, firstName NN, lastName NN, username UK NN, password NN, email UK NN, photo, description, contact, balance NN CK balance>0)
 | R03                | report(__id__,reporttext NN, reportdate NN, reportstateID -> report_stateNN, reportedid -> authenticated_user, reporterid -> authenticated_user)
 | R04                | auction(__id__, name NN, startDate NN, startPrice CK startPrice>=0 NN, currentPrice, lastBidDate,minBidDif CK minBid>=0,photo,description, CK currentPrice>= startPrice,CK lastBidDate>= startDate,ownerID ->authenticated_user NN,categoryID -> category ,ManufactorId->manufactor ,endDate,winnerId->authenticated_user, CK endDate>=startDate)
-| R05                | review (__id__, reviewerID -> authenticated_userNN, reviewedID -> authenticated_user NN,date NN DF Today, comment,rating NN CK 0<=rating<=5 ) 
+| R05                | review (__id__, reviewerID -> authenticated_userNN, reviewedID -> authenticated_user NN, reviewdate NN DF Today, comment,rating NN CK 0<=rating<=5 ) 
 | R06                | category(__id__, name UK NN) |
 | R07                | manufactor (__id__,name UK NN ) | 
 | R08                | bid (__id__,userID -> authenticated_user NN, auctionID-> auction NN, value NN CK value>=0, biddate NN DF Today) |
@@ -329,7 +329,7 @@ CREATE TABLE review (
 | --------------  | ---                |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |       |
-| FD0101          |       id → {reviewerID, reviewedID, date, comment, rating}|
+| FD0101          |       id → {reviewerID, reviewedID, reviewdate, comment, rating}|
 | **NORMAL FORM** | BCNF               |
 
 | **TABLE R06**   | category  |
