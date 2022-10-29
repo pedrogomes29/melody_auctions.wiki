@@ -32,24 +32,34 @@
 
 | Relation reference | Relation Compact Notation                        |
 | ------------------ | ------------------------------------------------ |
-| R01                | admin(__id__, firstName NN, lastName NN, username UK NN, password NN, email UK NN, photo, description, contact)                     |
-| R02                | authenticated_user(__id__, firstName NN, lastName NN, username UK NN, password NN, email UK NN, photo, description, contact, balance NN CK balance>0)
-| R03                | report(__id__,reporttext NN, reportdate NN, reportstateID -> report_stateNN, reportedid -> authenticated_user, reporterid -> authenticated_user)
-| R04                | auction(__id__, name NN, startDate NN, startPrice CK startPrice>=0 NN, currentPrice, lastBidDate,minBidDif CK minBid>=0,photo,description, CK currentPrice>= startPrice,CK lastBidDate>= startDate,ownerID ->authenticated_user NN,categoryID -> category ,ManufactorId->manufactor ,endDate,winnerId->authenticated_user, CK endDate>=startDate)
-| R05                | review (__id__, reviewerID -> authenticated_userNN, reviewedID -> authenticated_user NN, reviewdate NN DF Today, comment,rating NN CK 0<=rating<=5 ) 
-| R06                | category(__id__, name UK NN) |
-| R07                | manufactor (__id__,name UK NN ) | 
-| R08                | bid (__id__,userID -> authenticated_user NN, auctionID-> auction NN, value NN CK value>=0, biddate NN DF Today) |
+| R01                | admin(<u>id</u>, firstName __NN__, lastName __NN__, username __UK__ __NN__, password __NN__, email __UK__ __NN__, photo, description, contact)                     |
+| R02                | authenticated_user(<u>id</u>, firstName __NN__, lastName __NN__, username __UK__ __NN__, password __NN__, email __UK__ __NN__, photo, description, contact, balance __NN__ __CK__ balance>0)
+| R03                | report(<u>id</u>,reporttext __NN__, reportdate __NN__, reportstateID -> report_stateNN, reportedid -> authenticated_user, reporterid -> authenticated_user)
+| R04                | auction(<u>id</u>, name __NN__, startDate __NN__, startPrice __CK__ startPrice>=0 __NN__, currentPrice, lastBidDate,minBidDif __CK__ minBid>=0,photo,description, __CK__ currentPrice>= startPrice,__CK__ lastBidDate>= startDate,ownerID ->authenticated_user __NN__,categoryID -> category ,ManufactorId->manufactor ,endDate,winnerId->authenticated_user, __CK__ endDate>=startDate)
+| R05                | review (<u>id</u>, reviewerID -> authenticated_userNN, reviewedID -> authenticated_user __NN__, reviewdate __NN__ DF Today, comment,rating __NN__ __CK__ 0<=rating<=5 ) 
+| R06                | category(<u>id</u>, name __UK__ __NN__) |
+| R07                | manufactor (<u>id</u>,name __UK__ __NN__ ) | 
+| R08                | bid (<u>id</u>,userID -> authenticated_user __NN__, auctionID-> auction __NN__, value __NN__ __CK__ value>=0, biddate __NN__ DF Today) |
 | R09                | follow(__auctionId__ -> auction ,__user__ ->authenticated_user) |
-| R10                | report_state(__id__,state UK NN)
-| R11                | message(__id__,authenticatedUserId -> authenticated_user NN, auctionId -> auction NN, text NN, date NN)
-| R12                | notification(__id__,date NN,beenRead DEFAULT False)
+| R10                | report_state(<u>id</u>,state __UK__ __NN__)
+| R11                | message(<u>id</u>,authenticatedUserId -> authenticated_user __NN__, auctionId -> auction __NN__, text __NN__, date __NN__)
+| R12                | notification(<u>id</u>,date __NN__,beenRead __DF__ False)
 | R13                | bid_notification(__notificationId__->notification ,bidId->bid )
 | R14                | auction_ending_notification(__notificationId__->notification, auctionId->auction)
 | R15                | auction_ended_notification(__notificationId__->notification,auctionId->auction)
 | R16                | auction_canceled_notification(__notificationId__->notification,auctionId->auction)
 
+
+Legend:
+
+* UK = UNIQUE KEY
+* NN = NOT NULL
+* DF = DEFAULT
+* CK = CHECK.
+
+
 We used E/R for the Notifications (since there is a large number of subclasses), object-oriented for Users (since the generalization is disjoint) and use Nulls for Auctions (since there is only one subclass which has few attributes)
+
 
 ### 2. Domains
 
@@ -57,7 +67,9 @@ We used E/R for the Notifications (since there is a large number of subclasses),
 
 | Domain Name | Domain Specification           |
 | ----------- | ------------------------------ |
-| Now| DATE DEFAULT CURRENT_TIME_STAMP      
+| Now| DATE DEFAULT CURRENT_TIME_STAMP  
+
+
 
 ### 3. Schema validation
 
@@ -85,7 +97,7 @@ We used E/R for the Notifications (since there is a large number of subclasses),
 | --------------  | ---                |
 | **Keys**        | { id }  |
 | **Functional Dependencies:** |       |
-| FD0101          |       id →  {reporttext NN, reportdate NN, reportStateID, reportedid, reporterid}          |
+| FD0101          |       id →  {reporttext, reportdate, reportStateID, reportedid, reporterid}          |
 | **NORMAL FORM** | BCNF               |
 
 | **TABLE R04**   | auction  |
@@ -184,7 +196,6 @@ We used E/R for the Notifications (since there is a large number of subclasses),
 | **Functional Dependencies:**|        |
 | FD01701          | notificationId → {auctionId}  |
 | **NORMAL FORM** | BCNF               |
-
 
 ---
 
