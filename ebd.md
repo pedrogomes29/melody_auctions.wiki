@@ -718,8 +718,8 @@ END TRANSACTION;
 ```
 | SQL Reference   | TRAN04 |
 | --------------- | ----------------------------------- |
-| Description     | stopping two bids at the same time
-| Justification   | If a user bids two values at the same time then we must ensure conflicts don't happen, which could cause users to end up with negative balances. |
+| Description     | Creating new bid
+| Justification   | If a user makes 2 bids at the same time and the balance read in the second transaction is read before the balance of the first transaction is updated, the final balance will be the resulting balance of the transaction that finishes last. This leads to a serialization anomaly.|
 | Isolation level | SERIALIZABLE |
 ```sql
 begin transaction;
