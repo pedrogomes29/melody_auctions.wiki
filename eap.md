@@ -1,13 +1,14 @@
 # EAP: Architecture Specification and Prototype
 
+> Project vision.
 
 ## A7: Web Resources Specification
 
-> This artifact documents the  architecture of the web application to be developed, indicating the catalog of resources, the properties of each resource, and the format of JSON responses. This specification adheres to the OpenAPI standard using YAML.
+> Brief presentation of the artifact's goals.
 
 ### 1. Overview
 
-> An overview of the web application to implement is presented in this section, where the modules are identified and briefly described. The web resources associated with each module are detailed in the individual documentation of each module inside the OpenAPI specification.  
+> Identify and overview the modules that will be part of the application.  
 
 
 
@@ -30,11 +31,11 @@
     </tr>
     <tr>
         <td><strong>M05</strong>: Admin Area and Reports</td>
-        <td>Web resources associated with the admin area and their permissions as well as the reports as a whole. Includes the following system features: view the admin's page, view the reports page which includes various reports made by users, view an individual report, the admin can edit an  individual report, and finally it also includes the feature of a user being able to report another user  </td>
+        <td>Web resources associated with the admin area and their permissions as well as the reports as a whole. Includes the following system features: view the admin's page, view the reports page which includes various reports made by users, view an individual rep </td>
     </tr>
     <tr>
-        <td><strong>M06</strong>: Static/Home pages</td>
-        <td>Web resources with static content and the home page are associated with this module. Includes the following system features: about, contact and faq, and the visualization of the home page.</td>
+        <td><strong>M06</strong>: Static pages</td>
+        <td>Web resources with static content are associated with this module: about, contact and faq.</td>
     </tr>
     
 </table>
@@ -71,7 +72,7 @@
 
 > OpenAPI specification in YAML format to describe the vertical prototype's web resources.
 
-[OpenApi specification](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2211/-/blob/main/a7_openapi.yml)
+[OpenApi specification](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2211/-/blob/main/docs/a7_openapi.ymll)
 
 ```yaml
 openapi: 3.0.0
@@ -1006,60 +1007,3 @@ paths:
 
 ---
 
-
-
-
-## A8: Vertical prototype
-
-> Brief presentation of the artifact goals.
-
-### 1. Implemented Features
-
-#### 1.1. Implemented User Stories
-
-> Identify the user stories that were implemented in the prototype.  
-
-| User Story reference | Name                   | Priority                   | Description                   |
-| -------------------- | ---------------------- | -------------------------- | ----------------------------- |
-| US01                 | Name of the user story | Priority of the user story | Description of the user story |
-
-...
-
-#### 1.2. Implemented Web Resources
-
-> Identify the web resources that were implemented in the prototype.  
-
-> Module M01: Module Name  
-
-| Web Resource Reference | URL                            |
-| ---------------------- | ------------------------------ |
-| R01: Web resource name | URL to access the web resource |
-
-...
-
-> Module M02: Module Name  
-
-...
-
-### 2. Prototype
-
-> URL of the prototype plus user credentials necessary to test all features.  
-> Link to the prototype source code in the group's git repository.  
-
-
----
-
-
-## Revision history
-
-Changes made to the first submission:
-1. Item 1
-1. ..
-
-***
-GROUP2211, 04/11/2022
- 
-* Afonso Baldo, up202004598@edu.fe.up.pt 
-* João Reis, up202007227@edu.fe.up.pt
-* Pedro Gomes, up202006322@edu.fe.up.pt
-* Rui Pires (editor), up202008252@edu.fe.up.pt
