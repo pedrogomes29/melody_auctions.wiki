@@ -72,7 +72,7 @@
 
 > OpenAPI specification in YAML format to describe the vertical prototype's web resources.
 
-[OpenApi specification](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2211/-/blob/main/docs/a7_openapi.ymll)
+[OpenApi specification](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2211/-/blob/main/docs/a7_openapi.yml)
 
 ```yaml
 openapi: 3.0.0
