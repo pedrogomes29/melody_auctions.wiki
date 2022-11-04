@@ -33,8 +33,8 @@
         <td>Web resources associated with the admin area and their permissions as well as the reports as a whole. Includes the following system features: view the admin's page, view the reports page which includes various reports made by users, view an individual report, the admin can edit an  individual report, and finally it also includes the feature of a user being able to report another user  </td>
     </tr>
     <tr>
-        <td><strong>M06</strong>: Static pages</td>
-        <td>Web resources with static content are associated with this module. Includes the following system features: about, contact and faq.</td>
+        <td><strong>M06</strong>: Static/Home pages</td>
+        <td>Web resources with static content and the home page are associated with this module. Includes the following system features: about, contact and faq, and the visualization of the home page.</td>
     </tr>
     
 </table>
