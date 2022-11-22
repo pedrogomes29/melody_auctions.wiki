@@ -124,13 +124,17 @@ paths:
             schema:
               type: object
               properties:
-                usernameOrEmail:          # <!--- form field name
+                email: 
                   type: string 
-                password:    # <!--- form field name
+                password:   
                   type: string
+                _token:   
+                  type: string
+                  description: CSRF Token
               required:
-                - usernameOrEmail
+                - email
                 - password
+                - _token
  
       responses:
         '302':
@@ -177,8 +181,6 @@ paths:
       responses:
         '200':
           description: 'Ok. Show sign-up UI'
-
-  /user:
     post:
       operationId: R105
       summary: 'R105: Create user'
@@ -193,7 +195,9 @@ paths:
             schema:
               type: object
               properties:
-                name:
+                firstName:
+                  type: string
+                lastName:
                   type: string
                 email:
                   type: string
@@ -201,18 +205,18 @@ paths:
                   type: string
                 contact:
                   type: string
-                description:
+                _token:   
                   type: string
-                picture:
-                  type: string
-                  format: binary
+                  description: CSRF Token  
+                
               required:
-                - name
+                - firstName
+                - lastName
                 - username
                 - email
                 - password
                 - contact
-                - description
+                - _token
 
       responses:
         '302':
@@ -231,32 +235,48 @@ paths:
 
   /user/{username}:
     get:
-      operationId: R105
+      operationId: R106
       summary: 'R106: View user profile'
-      description: 'Show the individual user profile. Access: USR'
+      description: 'Show the individual user profile. Access: Pub'
       tags:
         - 'M01: Authentication and Profile'
-
+      parameters:
+        - in: query
+          name: username
+          description: id of the user to be desplayed
+          schema:
+            type: string
+          required: true
       responses:
-        '302':
-          description: 'Redirect after processing the new user information.'
-          headers:
-            Location:
-              schema:
-                type: string
-              examples:
-                302Success:
-                  description: 'Successful authentication. Redirect to user profile.'
-                  value: '/users/{username}'
-                302Failure:
-                  description: 'Failed authentication. Redirect to login form.'
-                  value: '/login'
+        '200':
+          description: 'Ok. user profile'
+      
     delete:
       operationId: R107
       summary: 'R107: Delete user'
       description: 'Delete the current authenticated user. Access: OWN ADM'
       tags:
         - 'M01: Authentication and Profile'
+      parameters:
+        - in: query
+          name: username
+          description: username of the user
+          schema:
+            type: string
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                _token:   
+                  type: string
+                  description: CSRF Token
+              required:
+                - _token
+        
       responses:
         '302':
           description: 'Redirect after deleting the user.'
@@ -277,6 +297,13 @@ paths:
       description: 'Edit the current authenticated user. Access: OWN'
       tags:
         - 'M01: Authentication and Profile'
+      parameters:
+        - in: query
+          name: username
+          description: id of the user to be desplayed
+          schema:
+            type: string
+          required: true
       requestBody:
         required: true
         content:
@@ -284,7 +311,9 @@ paths:
             schema:
               type: object
               properties:
-                name:
+                firstName:
+                  type: string
+                lastName:
                   type: string
                 email:
                   type: string
@@ -297,14 +326,18 @@ paths:
                 picture:
                   type: string
                   format: binary
+                _token:   
+                  type: string
+                  description: CSRF Token
               required:
-                - name
+                - firstName
+                - lastName
                 - username
                 - email
                 - password
                 - contact
                 - description
-
+                - _token
       responses:
         '302':
           description: 'Redirect after processing the new user information.'
@@ -324,19 +357,28 @@ paths:
     get:
       operationId: R109
       summary: 'R109: Search Users API'
-      description: 'Searches for works and returns the results as JSON. Access: USR'
+      description: 'Searches for works and returns the results as JSON. Access: PUB'
       tags:
          - 'M01: Authentication and Profile'
       parameters:
         - in: query
-          name: query
+          name: search
           description: String to use for full-text search
           schema:
             type: string
           required: false
       responses:
         '200':
-          description: 'Ok. Return json object with auctions found'
+          description: 'Ok. Return json object with users found'
+          content:
+            application/json:
+                schema:
+                  type: object
+                  properties:
+                    username:
+                      type: string
+                    description:
+                      type: string
 
   /api/user/{username}/balance:
     put:
@@ -345,6 +387,13 @@ paths:
       description: 'Add value to users balance. Access: OWN'
       tags:
         - 'M01: Authentication and Profile'
+      parameters:
+        - in: query
+          name: username
+          description: id of the user to be desplayed
+          schema:
+            type: string
+          required: true
       requestBody:
         required: true
         content:
@@ -354,6 +403,13 @@ paths:
               properties:
                 addBalance:
                   type: integer
+                _token:   
+                  type: string
+                  description: CSRF Token
+              required:
+                - _token
+                - addBalance
+
       responses:
         '200': 
           description: 'Ok. Balance updated.'
@@ -374,7 +430,7 @@ paths:
         '200':
           description: 'Ok. Show auction creation UI'
         '302':
-          description: 'Redirect because is an unauthorized user '
+          description: 'Redirect because user is not authorized  '
           headers:
             Location:
               schema:
@@ -384,7 +440,7 @@ paths:
                   description: 'Unauthorized. You need to be an admin'
                   value: '/login'
 
-  /auction/{id}/update:
+  /auction/{id}/edit:
     get:
       operationId: R202
       summary: 'R202: Auction Update Form'
@@ -394,33 +450,96 @@ paths:
       parameters:
         - in: query
           name: id
-          description: id of the auction to be updated
+          description: id of the auction to be edited
           schema:
             type: integer
           required: true
       responses:
         '200':
-          description: 'Ok. Show auction creation UI'
-        '401':
+          description: 'Ok. Show auction edit UI'
+        '403':
           description: 'You must be the auction owner or an admin'
+    
+
+  /auction/{id}/updatePhoto:
+    post:
+      operationId: R211
+      summary: 'R211: Update auction photo'
+      description: 'Update auction photo. Access: OWN ADM'
+      tags:
+        - 'M02: Auctions'
+      parameters:
+        - in: query
+          name: id
+          description: id of the auction whose photo is to be changed
+          schema:
+            type: integer
+          required: true
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                photo:
+                  type: string
+                  format: binary
+                _token:   
+                  type: string
+                  description: CSRF Token
+              required:
+                - _token
+                - photo
+    
+      responses:
+        '302':
+          description: 'Redirect after processing the new auction photo.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: 'Successful update. Redirect to auction UI.'
+                  value: '/auction/{id}/edit'
+                302Failure:
+                  description: 'Failed update. Redirect to auction UI.'
+                  value: '/auction/{id}/edit'
 
   /auction/{id}:
     get:
-      operationId: R203
+      operationId: R205
       summary: 'R203: View auction'
       description: 'Show the individual auction. Access: PUB'
       tags:
         - 'M02: Auctions'
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: Numeric ID of the auction to get
+            
       responses:
         '200':
           description: 'Ok. Show view Auction UI'
-
+        '404':
+          description: 'Auction Not found'
     put:
       operationId: R204
       summary: 'R204: Auction Update'
       description: 'Processes the auction update form . Access: OWN ADM'
       tags:
         - 'M02: Auctions'
+      parameters:
+        - in: query
+          name: id
+          description: id of the auction to be edited
+          schema:
+            type: integer
+          required: true
       requestBody:
         required: true
         content:
@@ -445,7 +564,20 @@ paths:
                   type: integer
                 manufactorId:
                   type: integer
-
+                  
+                _token:   
+                  type: string
+                  description: CSRF Token
+              required:
+                - _token
+                - name
+                - startDate
+                - startPrice
+                - minBidDif
+                - photo
+                - description
+                - categoryId
+                - manufactorId
       responses:
         '302':
           description: 'Redirect after processing the new auction.'
@@ -456,17 +588,37 @@ paths:
               examples:
                 302Success:
                   description: 'Successful update. Redirect to auction UI.'
-                  value: '/auction/{id}'
+                  value: '/auction/{id}/edit'
                 302Failure:
                   description: 'Failed update. Redirect to auction UI.'
-                  value: '/auction/{id}'
+                  value: '/auction/{id}/edit'
 
     delete:
-      operationId: R205
+      operationId: R204
       summary: 'R205: Delete auction'
       description: 'Delete auction. Access: OWN ADM'
       tags:
         - 'M02: Auctions'
+      parameters:
+        - in: query
+          name: id
+          description: id of the auction to be deleted
+          schema:
+            type: integer
+          required: true
+      
+      requestBody:
+              required: true
+              content:
+                application/x-www-form-urlencoded:
+                  schema:
+                    type: object
+                    properties:
+                      _token:   
+                        type: string
+                        description: CSRF Token
+                    required:
+                      - _token
       responses:
         '302':
           description: 'Redirect after deleting auction.'
@@ -476,13 +628,11 @@ paths:
                 type: string
               examples:
                 302Success:
-                  description: 'Successful deletion. Redirect to auctions page'
-                  value: '/auction'
+                  description: 'Successful deletion. Redirect to / page'
+                  value: '/'
                 302Failure:
-                  description: 'Failed to delete auction. Redirect to auction that wasnt deleted.'
-                  value: '/auction/{id}'
-        '401':
-          description: 'You must be the auction owner or an admin'
+                  description: 'Failed to delete auction. Redirect to Auction UI.'
+                  value: '/auction/{id}/edit'
       
   /auction:
     get:
@@ -493,84 +643,13 @@ paths:
         - 'M02: Auctions'
       parameters:
         - in: query
-          name: ongoing
-          description: boolean with ongoing flag value
+          name: type
+          description: type of auction (uninitiated,active or closed)
           schema:
-            type: boolean
-          required: true
-      responses:
-        '200':
-          description: 'Ok. Show view Auction UI'
-    post:
-      operationId: R207
-      summary: 'R207: Auction Creation'
-      description: 'Processes the new auction creation form submission. Access: OWN'
-      tags:
-        - 'M02: Auctions'
-      requestBody:
-        required: true
-        content:
-          multipart/form-data:
-            schema:
-              type: object
-              properties:
-                name:
-                  type: string
-                startDate:
-                  type: string
-                startPrice:
-                  type: number
-                minBidDif:
-                  type: number
-                photo:
-                  type: string
-                  format: binary
-                description:
-                  type: string
-                categoryId:
-                  type: integer
-                manufactorId:
-                  type: integer
-              required:
-                - name
-                - startDate
-                - startPrice
-                - minBidDif
-                - description
-                - categoryId
-                - manufactorId
-
-      responses:
-        '302':
-          description: 'Redirect after processing the new auction.'
-          headers:
-            Location:
-              schema:
-                type: string
-              examples:
-                302Success:
-                  description: 'Successful addition. Redirect to auction UI.'
-                  value: '/auction/{id}'
-                302Failure:
-                  description: 'Failed authentication. Redirect to auction creation form.'
-                  value: '/auction/create'
-
-  /api/auction:
-    get:
-      operationId: R208
-      summary: 'R208: Search Auctions API'
-      description: 'Searches for auctions and returns the results as JSON. Access: PUB'
-      tags:
-        - 'M02: Auctions'
-      parameters:
+            type: string
+          required: false
         - in: query
-          name: ongoing
-          description: boolean with ongoing flag value
-          schema:
-            type: boolean
-          required: true
-        - in: query
-          name: query
+          name: search
           description: String to use for full-text search
           schema:
             type: string
@@ -601,26 +680,200 @@ paths:
           required: false
       responses:
         '200':
-          description: 'Ok. Return json object with auctions found'
-  /user/{username}/auction:
+          description: 'Ok. Show view Auctions UI'
+    post:
+      operationId: R207
+      summary: 'R207: Auction Creation'
+      description: 'Processes the new auction creation form submission. Access: OWN'
+      tags:
+        - 'M02: Auctions'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                startDate:
+                  type: string
+                startPrice:
+                  type: number
+                minBidDif:
+                  type: number
+                photo:
+                  type: string
+                  format: binary
+                description:
+                  type: string
+                categoryId:
+                  type: integer
+                manufactorId:
+                  type: integer
+                _token:   
+                        type: string
+                        description: CSRF Token
+              required:
+                - name
+                - startDate
+                - startPrice
+                - minBidDif
+                - description
+                - categoryId
+                - manufactorId
+                - _token
+
+      responses:
+        '302':
+          description: 'Redirect after processing the new auction.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: 'Successful addition. Redirect to auction UI.'
+                  value: '/auction/{id}'
+                302Failure:
+                  description: 'Failed creation. Redirect to auction creation form.'
+                  value: '/auction/create'
+
+  /api/auction_json:
+    get:
+      operationId: R208
+      summary: 'R208: Search Auctions JSON API'
+      description: 'Searches for auctions and returns the results as JSON. Access: PUB'
+      tags:
+        - 'M02: Auctions'
+      parameters:
+        - in: query
+          name: search
+          description: String to use for full-text search
+          schema:
+            type: string
+          required: false
+      responses:
+        '200':
+          description: 'Ok. Return json object with users found'
+          content:
+            application/json:
+                schema:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    description:
+                      type: string
+                    id:
+                      type: integer
+
+
+  /api/auction_html:
     get:
       operationId: R209
-      summary: 'R209: View user auctions'
+      summary: 'R209: Search Auctions HTML API'
+      description: 'Searches for auctions and returns the results as HTML. Access: PUB'
+      tags:
+        - 'M02: Auctions'
+      parameters:
+        - in: query
+          name: type
+          description: type of auction (uninitiated,active or closed)
+          schema:
+            type: string
+          required: false
+        - in: query
+          name: search
+          description: String to use for full-text search
+          schema:
+            type: string
+          required: false
+        - in: query
+          name: categoryId
+          description: id of the category of the auction
+          schema:
+            type: integer
+          required: false
+        - in: query
+          name: minPrice
+          description: minimum bid price
+          schema:
+            type: integer
+          required: false
+        - in: query
+          name: maxPrice
+          description: maximum bid price
+          schema:
+            type: integer
+          required: false
+        - in: query
+          name: order
+          description: Order to be used displaying auctions
+          schema:
+            type: string
+          required: false
+      responses:
+        '200':
+          description: 'Ok. Return html with auctions found'
+          content:
+            text/html:
+                schema:
+                  format: html
+                  example: '<div class="row row-cols-1 row-cols-md-3 g-4 flex-grow-1">
+                              <div class="col">
+                                <div class="card m-5"  id="auction-12" >
+                                    <p class="countdown card-text ms-4 mt-4 p-2 h5"> </p>
+                                    <p hidden class="enddate">1999-01-08 04:05:06</p>
+                                    <div class="text-center">
+                                      <img src="example_img"/>
+                                    </div>
+                                    <div class="card-body">
+                                        <h3 class="card-title text-center">piano</h3>
+                                        <p class="card-text font-weight-bold h4">Current Bid</p>
+                                        <p class="card-text h5">120€</p>
+                                    </div>
+                                </div>
+                              </div>
+                            <div>
+                            <div id="auctions-footer">
+                              <button id="load-more" type="button">Load more</button>
+                              <footer class="ms-4 h3 mt-5">Showing 10 of 50 results</footer>
+                            </div>'
+    
+  /user/{username}/auction:
+    get:
+      parameters:
+        - in: query
+          name: username
+          description: username whose auctions are to be shown
+          schema:
+            type: string
+          required: true
+      operationId: R210
+      summary: 'R210: View user auctions'
       description: 'Show user auctions. Access: USR'
       tags:
         - 'M02: Auctions'
       responses:
         '200':
-          description: 'Ok. View user auctions'
+          description: 'Ok. View user auctions UI'
 
 # M03: Bids
-  /api/bid:
+  /api/auction/{id}/bid:
     post:
       operationId: R301
       summary: 'R301: Make bid'
       description: 'Authenticated user submits a bid. Access: USR'
       tags:
         - 'M03: Bids'
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true 
+          description: Numeric ID of the auction to bid
       requestBody:
         required: true
         content:
@@ -628,42 +881,60 @@ paths:
             schema:
               type: object
               properties:
-                auctionid:
-                  type: integer
-                value:
+                value:         
                   type: number
+                  description: Bid value
+                _token:   
+                  type: string
+                  description: CSRF Token
               required:
-                - auctionid
                 - value
+                - _token
       
       responses:
-        '201':
-          description: 'Bid made successfully'
-        '500':
-          description: 'Failure'
-  
-  /user/{username}/bid:
+        '302':
+          description: 'Redirecting to Auction Page'
+        '404':
+          description: 'Auction Not Found'
+
     get:
       operationId: R302
-      summary: 'R302: View the list of bids made by a user'
-      description: 'View the bids of an authenticated user. Access: USR'
-      tags:
-        - 'M03: Bids'
-      responses:
-        '200':
-          description: 'Ok. Show view bids UI'     
-
-  /auction/{auctionid}/bid:
-    get:
-      operationId: R303
-      summary: 'R303: View the auction past bids'
+      summary: 'R302: View the auction past bids'
       description: 'Show the historic of bids of an auction. Access: PUB'
       tags:
         - 'M03: Bids'
+
+      parameters:
+        - in: query
+          name: id 
+          description: Numeric ID of the auction to list bids
+          schema:
+            type: integer
+          required: true  
+        - in: query
+          name: offset 
+          description: Offset of the bids to lists (show 10 bids per page)
+          schema:
+            type: integer
+          required: false 
       responses:
         '200':
-          description: 'Ok.'
+          description: 'List of bids'
+          content:
+            text/html:
+              schema:
+                format: html
+                example: '<a href="#" class="list-group-item list-group-item-action " aria-current="true">
+                            <div class="d-flex w-100 justify-content-between">
 
+                              <h5 class="mb-1">Eugenie Saint</h5>
+                              <small>2022-11-17 12:00:00.321</small>
+                            </div>
+                            <p class="mb-1">20€</p>
+                          </a>'
+        '404':
+          description: 'Auction Not Found'
+           
 
 # M04: Notifications, Follows, Reviews
 
@@ -674,10 +945,29 @@ paths:
       description: 'Show the Lastests n Notification. Access: USR'
       tags:
         - 'M04: Notifications, Follows, Reviews'
-
+      parameters:
+        - in: query
+          name: n 
+          description: number of notifications to be shown
+          schema:
+            type: integer
+          required: true 
       responses:
         '200':
           description: 'Ok. Send latests notifications'
+          content:
+            application/json:
+                schema:
+                  type: object
+                  properties:
+                    date:
+                      type: string
+                    description:
+                      type: string
+                    auctionId:
+                      type: integer
+                    bidId:
+                      type: integer
         '401':
           description: 'Unauthorized. You need to login first'
 
@@ -689,11 +979,18 @@ paths:
       description: 'Show the individual user reviews. Access: USR'
       tags:
         - 'M04: Notifications, Follows, Reviews'
+      parameters:
+        - in: query
+          name: username
+          description: username of the reviews to be shown
+          schema:
+            type: string
+          required: true 
       responses:
         '200':
           description: 'Ok. Show user reviews'
         '302':
-          description: 'Redirect because is an unauthorized user '
+          description: 'Redirect because user is not authorized  '
           headers:
             Location:
               schema:
@@ -708,6 +1005,13 @@ paths:
       description: 'Create a review for the user. Access: USR'
       tags:
         - 'M04: Notifications, Follows, Reviews'
+      parameters:
+        - in: query
+          name: username
+          description: username of the reviews to be shown
+          schema:
+            type: string
+          required: true 
       requestBody:
         required: true
         content:
@@ -719,9 +1023,13 @@ paths:
                   type: integer
                 comment:    # <!--- form field name
                   type: string
+                _token:   
+                  type: string
+                  description: CSRF Token
               required:
                 - rating
                 - comment
+                - _token
       responses:
         '302':
           description: 'Redirect after processing the new user information.'
@@ -753,8 +1061,12 @@ paths:
               properties:
                 auctionid:
                   type: integer
+                _token:   
+                  type: string
+                  description: CSRF Token
               required:
                 - auctionid
+                - _token
       responses:
         '201':
           description: 'Successfully followed auction'
@@ -775,8 +1087,12 @@ paths:
               properties:
                 auctionid:
                   type: integer
+                _token:   
+                  type: string
+                  description: CSRF Token
               required:
                 - auctionid
+                - _token
       responses:
         '201':
           description: 'Successfully followed auction'
@@ -791,24 +1107,37 @@ paths:
       description: 'Show the auctions that the user follows. Access: USR'
       tags:
         - 'M04: Notifications, Follows, Reviews'
+      parameters:
+        - in: query
+          name: username
+          description: username of the followed auctions to be shown
+          schema:
+            type: string
+          required: true 
       responses:
         '200':
           description: 'Ok. Show auctions being followed UI'
 # M05: Admin Area and Reports
     
-  /admin:
+  /admin/{id}:
     get:
       operationId: R501
       summary: 'R501: Admin Page'
       description: 'Admin page to manage the web aplication. Access: ADM'
       tags:
         - 'M05: Admin Area and Reports'
-
+      parameters:
+        - in: query
+          name: id
+          description: id of the admin whose page is to be shown
+          schema:
+            type: integer
+          required: true 
       responses:
         '200':
           description: 'Ok. Show admin page'
         '302':
-          description: 'Redirect because is an unauthorized user '
+          description: 'Redirect because user is not authorized  '
           headers:
             Location:
               schema:
@@ -816,8 +1145,188 @@ paths:
               examples:
                 302Failure:
                   description: 'Unauthorized. You need to be an admin'
-                  value: '/login'
+                  value: '/admin/login'
   
+  /admin/{adminid}/auctions/{auctionid}:
+    get:
+      operationId: R502
+      summary: 'R502: Admin Auction Page'
+      description: 'Admin page to manage the web aplication. Access: ADM'
+      tags:
+        - 'M05: Admin Area and Reports'
+      parameters:
+        - in: query
+          name: adminid
+          description: id of the admin
+          schema:
+            type: integer
+          required: true 
+        - in: query
+          name: auctionid
+          description: id of the auction
+          schema:
+            type: integer
+          required: true   
+      responses:
+        '200':
+          description: 'Ok. Show admin auction page'
+        '302':
+          description: 'Redirect because user is not authorized  '
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Failure:
+                  description: 'Unauthorized. You need to be an admin'
+                  value: '/admin/login'
+    
+    put:
+      operationId: R506
+      summary: 'R506: Admin Edit Auction'
+      description: 'Admin edit auction. Access: ADM'
+      tags:
+        - 'M05: Admin Area and Reports'
+      parameters:
+        - in: query
+          name: adminid
+          description: id of the admin
+          schema:
+            type: integer
+          required: true 
+        - in: query
+          name: auctionid
+          description: id of the auction
+          schema:
+            type: integer
+          required: true  
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                _token:   
+                  type: string
+                  description: CSRF Token
+              required:
+                - title
+                - description
+                - _token
+      responses:
+        '302':
+          description: 'Redirect after processing the new auction information.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: 'Successful edit of auction. Redirect to admins auction edit UI .'
+                  value: '/auctions/{auctionid}/auctions/{auctionid}'
+                302Failure:
+                  description: 'Failed edit of auction. Redirect to admin auction page.'
+                  value: '/admin/{adminid}/auctions/{auctionid}'
+    delete: 
+      operationId: R507
+      summary: 'R507: Admin Delete Auction'
+      description: 'Admin delete auction. Access: ADM'
+      tags:
+        - 'M05: Admin Area and Reports'
+      parameters:
+        - in: query
+          name: adminid
+          description: id of the admin
+          schema:
+            type: integer
+          required: true 
+        - in: query
+          name: auctionid
+          description: id of the auction
+          schema:
+            type: integer
+          required: true 
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                _token:   
+                  type: string
+                  description: CSRF Token
+              required:
+                - _token
+      responses:
+        '302':
+          description: 'Redirect after processing the new auction information.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: 'Successful delete of auction. Redirect to admins auction page .'
+                  value: '/admin/{adminid}/auctions'
+                302Failure:
+                  description: 'Failed delete of auction. Redirect to admin auction page.'
+                  value: '/admin/{adminid}/auctions/{auctionid}'
+  /admin/{adminid}/auctions/{auctionid}/default_image:
+    post:
+      operationId: R508
+      summary: 'R508: Admin Set Default Image'
+      description: 'Admin set default image. Access: ADM'
+      tags:
+        - 'M05: Admin Area and Reports'
+      parameters:
+        - in: query
+          name: adminid
+          description: id of the admin
+          schema:
+            type: integer
+          required: true 
+        - in: query
+          name: auctionid
+          description: id of the auction
+          schema:
+            type: integer
+          required: true 
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                imageid:
+                  type: integer
+                _token:   
+                  type: string
+                  description: CSRF Token
+              required:
+                - imageid
+                - _token
+      responses:
+        '302':
+          description: 'Redirect after processing the new auction information.'
+          headers:
+            Location:
+              schema:
+                type: string
+              examples:
+                302Success:
+                  description: 'Successful set default image of auction. Redirect to admins auction edit UI .'
+                  value: '/admin/{adminid}/auctions/{auctionid}'
+                302Failure:
+                  description: 'Failed set default image of auction. Redirect to admin auction page.'
+                  value: '/admin/{adminid}/auctions/{auctionid}'
+    
 
   /admin/report:
     get:
@@ -867,7 +1376,7 @@ paths:
         '200':
           description: 'Ok. Show reports found'
         '302':
-          description: 'Redirect because is an unauthorized user '
+          description: 'Redirect because user is not authorized  '
           headers:
             Location:
               schema:
@@ -875,7 +1384,7 @@ paths:
               examples:
                 302Failure:
                   description: 'Unauthorized. You need to be an admin'
-                  value: '/login'
+                  value: '/admin/login'
 
   /admin/report/{id}:
     get:
@@ -884,12 +1393,19 @@ paths:
       description: 'Show page of a single report. Access: ADM'
       tags:
         - 'M05: Admin Area and Reports'
+      parameters:
+        - in: query
+          name: id
+          description: id of the admin
+          schema:
+            type: integer
+          required: true 
       responses:
         '200':
           description: 'Ok. Show report page'
         
         '302':
-          description: 'Redirect because is an unauthorized user '
+          description: 'Redirect because user is not authorized  '
           headers:
             Location:
               schema:
@@ -897,7 +1413,7 @@ paths:
               examples:
                 302Failure:
                   description: 'Unauthorized. You need to be an admin'
-                  value: '/login'
+                  value: '/admin/login'
 
         '404':
           description: 'Report Not Found'
@@ -907,6 +1423,13 @@ paths:
       description: 'Updates the state of the report. Access: ADM'
       tags:
         - 'M05: Admin Area and Reports'
+      parameters:
+        - in: query
+          name: id
+          description: id of the admin
+          schema:
+            type: integer
+          required: true 
       requestBody:
         required: true
         content:
@@ -918,6 +1441,11 @@ paths:
                   type: string
                 reportid:
                   type: integer
+                _token:   
+                  type: string
+                  description: CSRF Token
+              required:
+                - _token
       responses:
         '302':
           description: 'Redirect because it is an unauthorized user '
@@ -931,9 +1459,7 @@ paths:
                   value: '/admin/report/{id}'
                 302Failure:
                   description: 'Unauthorized. You need to be an admin'
-                  value: '/login'
-
-
+                  value: '/admin/login'
 
   /user/{username}/report:
     post:
@@ -942,6 +1468,13 @@ paths:
       description: 'Report a user. Access: USR'
       tags:
         - 'M05: Admin Area and Reports'
+      parameters:
+        - in: query
+          name: username
+          description: username of the user to report
+          schema:
+            type: string
+          required: true 
       requestBody:
         required: true
         content:
@@ -949,10 +1482,14 @@ paths:
             schema:
               type: object
               properties:
-                reason:          # <!--- form field name
+                reason:
                   type: string
+                _token:   
+                  type: string
+                  description: CSRF Token
               required:
                 - reason
+                - _token
       responses:
         '302':
           description: 'Redirect after processing the new user information.'
@@ -967,6 +1504,7 @@ paths:
                 302Failure:
                   description: 'Failed report of user. Redirect to user profile.'
                   value: '/users/{username}'
+
   
   
 # M06: Static/Home pages
@@ -1014,7 +1552,6 @@ paths:
         '200':
           description: 'Ok. Show log-in UI'
 
-    
 ```
 
 ---
