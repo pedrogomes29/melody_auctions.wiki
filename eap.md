@@ -1018,4 +1018,81 @@ paths:
 ```
 
 ---
+# A8: Vertical Prototype
+The Vertical Prototype includes the implementation of the features marked as necessary (with an asterisk) in the common and theme requirements documents. This artifact aims to validate the architecture presented, also serving to gain familiarity with the technologies used in the project.
+## 1. Implemented Features
+### 1.1. Implemented User Stories
+The user stories that were implemented in the prototype are described in the following table.
+
+| User Story | Name | Priority | Descritpion |
+| ---------- | ---- | -------- | ----------- |
+|US.001|Sign-in|high|As a Visitor, I want to authenticate into the system, so that I can access privileged information|
+|US.002|Sign-up|high|As a Visitor, I want to register myself into the system, so that I can authenticate myself into the system|
+|US.101| View Active Auctions | high |As a User, I want to view active auctions, so that I can see if there's any in which I want to participate or just for entertainment|
+|US.102|View User Profiles | high | As a User, I want to see view user profiles, so that I can see the trustability of others and see who's bidding in what items. |
+|US.103|Browse Auctions by Category|high|As a User, I want to browse auctions by category, so that I can only see the specific group of items that interest me|
+|US.104|Search Auctions | high | As a User, I want to search auctions, so that I look for only a very restrained group of items or even only a specific item. |
+|US.105|Search Users|high|As a User, I want to search other users' profiles, so that I can look into their info and contacts.|
+|US.201|Create Auction|high|As an Authenticated User, I want to create auctions, so that others can see the instrument I'm auctioning and  bid on it|
+|US.202|Follow Auction|high|As an Authenticated User, I want to follow an auction, so that I can group my favorite auctions.|
+|US.203|View Followed Auctions|high|As an Authenticated User, I want to view followed auctions, so that I can keep track of my favorite auctions.|
+|US.205|View my Auctions|high|As an Authenticated User, I want to view my auctions, so that I can see who is biding on them or if they need to be updated|
+|US.206|Add Credit to Account|high|As an Authenticated User, I want to add credit to my account, so that I have funds to bid on auctions|
+|US.207|Bid on Auction|high|As an Authenticated User, I want to bid on an auction, so that I can participate on auctions and buy items|
+|US.209|Edit Profile|high|As an Authenticated User, I want to be able to edit information about my profile so that my profile is always up to date.|
+|US.301|View Auction Bidding History|high|As a Bidder, I want to view an auction bidding history so that I can keep track of the increase in the bidding values|
+|US.401|Edit Auction|high|As an Auction Owner, I want to edit an auction, so that I can change its details.
+|US.403|Cancel Auction|high|As an Auction Owner, I want to cancel an auction so that I have a way of changing my mind if I desire.|
+|US.603|Administer User Accounts (search, view, edit, create)|high|As an Administator, I want to manage users, so I can edit inappropirate information|
+
+### 1.2. Implemented Web Resources
+
+#### Module M01: Authentication and Individual Profile
+
+|Web Resource Reference|URL|
+|----------------------|---|
+|R101: Login Form|GET /login|
+|R102: Login Action|POST /login|
+|R103: Logout Action|POST /logout|
+|R104: Register Form|GET /register|
+|R105: Register Action|POST /register|
+|R106: View Profile|GET /user/{username}|
+|R107: Edit Profile Form| GET /user/{username}|
+|R108: Edit Profile Action| PUT /user/{username}|
+
+#### Module M02: Auctions
+
+|Web Resource Reference|URL|
+|----------------------|---|
+|R201: View Auction|GET /auction/{auction_id}|
+|R202: Edit Auction Photo Action|POST /auction/{auction_id}/updatePhoto|
+|R203: Edit Auction Action|PUT /auction/{auction_id}|
+|R204: Delete Auction Action|DELETE /auction/{auction_id}|
+|R205: Create Auction Form|GET auction/create|
+|R206: Create Auction Action|POST auction|
+
+#### Module M03: Bids
+|Web Resource Reference|URL|
+|----------------------|---|
+|R301: View auction bidding history|GET /api/auction/{auction_id}/bid|
+|R302: Bid on an auction|POST /api/auction/{auction_id}/bid|
+
+#### Module M04: Notifications, Follows, Reviews
+|Web Resource Reference|URL|
+|----------------------|---|
+|R401: Follow an auction|POST /api/follow|
+|R402: Unfollow an auction|DELETE /api/follow|
+|R403: See user's followed auctions|GET /user/{username}/follow|
+
+#### Module M05: Admin Area and Reports
+|Web Resource Reference|URL|
+|----------------------|---|
+|R501: Admin Login Form|GET /admin/login|
+|R502: Admin Login Action|POST /admin/login|
+|R503: Admin Logout Action|POST /admin/logout|
+
+#### Module M06: Static/Home pages
+|Web Resource Reference|URL|
+|----------------------|---|
+|View Home Page|GET /|
 
