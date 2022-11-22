@@ -1633,3 +1633,42 @@ The user stories that were implemented in the prototype are described in the fol
 |----------------------|---|
 |View Home Page|GET /|
 
+...
+
+> Module M02: Module Name  
+
+...
+
+### 2. Prototype
+
+> URL of the prototype plus user credentials necessary to test all features.  
+[Prototype ](https://lbaw2211.lbaw.fe.up.pt/)
+Users:
+email: esaint4@gmail.com
+password: 123456
+
+email: 
+password: 
+
+email: 
+password: 
+
+
+> Link to the prototype source code in the group's git repository.  
+[Prototype Code ](https://lbaw2211.lbaw.fe.up.pt/)
+
+---
+
+
+## Revision history
+
+Changes made to the first submission:
+1. Item 1
+
+***
+GROUP2211, 22/11/2022
+ 
+* Afonso Baldo, up202004598@edu.fe.up.pt 
+* João Reis, up202007227@edu.fe.up.pt
+* Pedro Gomes, up202006322@edu.fe.up.pt
+* Rui Pires (editor), up202008252@edu.fe.up.pt
