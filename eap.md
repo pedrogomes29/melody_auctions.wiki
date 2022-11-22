@@ -1572,7 +1572,6 @@ The user stories that were implemented in the prototype are described in the fol
 |US.105|Search Users|high|As a User, I want to search other users' profiles, so that I can look into their info and contacts.|
 |US.201|Create Auction|high|As an Authenticated User, I want to create auctions, so that others can see the instrument I'm auctioning and  bid on it|
 |US.202|Follow Auction|high|As an Authenticated User, I want to follow an auction, so that I can group my favorite auctions.|
-|US.203|View Followed Auctions|high|As an Authenticated User, I want to view followed auctions, so that I can keep track of my favorite auctions.|
 |US.205|View my Auctions|high|As an Authenticated User, I want to view my auctions, so that I can see who is biding on them or if they need to be updated|
 |US.206|Add Credit to Account|high|As an Authenticated User, I want to add credit to my account, so that I have funds to bid on auctions|
 |US.207|Bid on Auction|high|As an Authenticated User, I want to bid on an auction, so that I can participate on auctions and buy items|
@@ -1619,7 +1618,6 @@ The user stories that were implemented in the prototype are described in the fol
 |----------------------|---|
 |R401: Follow an auction|POST /api/follow|
 |R402: Unfollow an auction|DELETE /api/follow|
-|R403: See user's followed auctions|GET /user/{username}/follow|
 
 #### Module M05: Admin Area and Reports
 |Web Resource Reference|URL|
@@ -1633,29 +1631,31 @@ The user stories that were implemented in the prototype are described in the fol
 |----------------------|---|
 |View Home Page|GET /|
 
-...
 
-> Module M02: Module Name  
-
-...
 
 ### 2. Prototype
 
-> URL of the prototype plus user credentials necessary to test all features.  
+URL of the prototype plus user credentials necessary to test all features.  
+<br>
 [Prototype ](https://lbaw2211.lbaw.fe.up.pt/)
+<br>
 Users:
+<br>
 email: esaint4@gmail.com
+<br>
 password: 123456
+<br><br>
+email: rui@gmail.com
+<br>
+password: 123456
+<br><br>
+email: pedro@gmail.com
+<br>
+password: 123456
+<br>
 
-email: 
-password: 
-
-email: 
-password: 
-
-
-> Link to the prototype source code in the group's git repository.  
-[Prototype Code ](https://lbaw2211.lbaw.fe.up.pt/)
+ 
+[Prototype Code ](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2211/-/tree/113a78b83faf4abad0b7a9bd8e40d07ee83e31b5/)
 
 ---
 
@@ -1668,7 +1668,7 @@ Changes made to the first submission:
 ***
 GROUP2211, 22/11/2022
  
-* Afonso Baldo, up202004598@edu.fe.up.pt 
+* Afonso Baldo, up202004598@edu.fe.up.pt (editor)
 * João Reis, up202007227@edu.fe.up.pt
 * Pedro Gomes, up202006322@edu.fe.up.pt
 * Rui Pires (editor), up202008252@edu.fe.up.pt
