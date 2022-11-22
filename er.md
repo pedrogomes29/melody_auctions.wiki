@@ -107,6 +107,7 @@
 |--- | --- | --- | --- |
 | US.601|  Manage Auction  | high | As an Adminstator, I want to manage auctions , so that I can edit inappropriate information
 | US.602|  Cancel Auction| high | As an Adminstator, I want to cancel auctions, so that I can remove fradulent auctions
+|US.603|Administer User Accounts (search, view, edit, create)|high|As an Administator, I want to manage users, so I can edit inappropirate information|
 | US.611| Manage Auction Reports| medium | As an Adminstator, I want to manage auction reports, so that I can see the most suspicious auctions
 | US.612| Manage Categories| medium | As an Adminstator, I want to manage categories, so that I can keep the different categories relevant and up to date
 
