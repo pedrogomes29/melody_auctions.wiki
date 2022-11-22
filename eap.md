@@ -4,7 +4,7 @@
 
 ## A7: Web Resources Specification
 
-> Brief presentation of the artifact's goals.
+> This artifact documents the  architecture of the web application to be developed, indicating the resources, the properties of each resource, and the format of JSON responses. This specification follow the OpenAPI standard using YAML. It presents the documentation for MelodyAuctions, including the CRUD (create, read, update, delete) operations for each resource.
 
 ### 1. Overview
 
