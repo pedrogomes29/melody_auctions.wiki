@@ -221,10 +221,8 @@ To allow the use of web-sockets for real-time updates due to server events. Exam
 
 ### 2. Video presentation
 
-> Screenshot of the video plus the link to the lbawYYgg.mp4 file.
 
-> - Upload the lbaw2211.mp4 file to Moodle.
-> - The video must not exceed 2 minutes.
+[Lbaw2211.mp4](https://drive.google.com/file/d/189-gEAKhC7RmUkHK1fbgh-LDvOseJbxt/view?usp=sharing)
 
 
 ---
