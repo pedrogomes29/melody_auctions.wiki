@@ -11,7 +11,8 @@
 ### 1. Installation
 
 > Link to the release with the [final version](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2211/-/tree/PA) of the source code in the group's Git repository.
-> Docker command to start the image available at the group's GitLab Container Registry using the production database:
+
+> Docker command to start the image available at the group's GitLab Container Registry using the production database: <br>
 docker run -it -p 8000:80 --name=lbaw2211 -e DB_DATABASE="lbaw2211" -e DB_SCHEMA="lbaw2211" -e DB_USERNAME="lbaw2211" -e DB_PASSWORD="opMRepEA" git.fe.up.pt:5050/lbaw/lbaw2223/lbaw2211
 
 ### 2. Usage
@@ -234,6 +235,7 @@ To allow the use of web-sockets for real-time updates due to server events. Exam
 Changes made to the first submission:
 1. Changed OpenAPI routes
 2. Changed Database (e.g. categories now have images, added a table to represent the many to many relation between authenticated_users and)
+3. Add code link
 
 GROUP2211, 03/01/2022
  
