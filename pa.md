@@ -10,7 +10,7 @@
 
 ### 1. Installation
 
-> Link to the release with the final version of the source code in the group's Git repository.  
+> Link to the release with the [final version](https://git.fe.up.pt/lbaw/lbaw2223/lbaw2211/-/tree/PA) of the source code in the group's Git repository.
 > Docker command to start the image available at the group's GitLab Container Registry using the production database:
 docker run -it -p 8000:80 --name=lbaw2211 -e DB_DATABASE="lbaw2211" -e DB_SCHEMA="lbaw2211" -e DB_USERNAME="lbaw2211" -e DB_PASSWORD="opMRepEA" git.fe.up.pt:5050/lbaw/lbaw2223/lbaw2211
 
