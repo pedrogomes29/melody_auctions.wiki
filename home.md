@@ -8,7 +8,7 @@
 - [ER: Requirements Specification](/er) 
 - [EBD: Database Specification](/ebd) 
 - [EAP: Architecture Specification and Prototype](/eap) 
-- PA: Product and Presentation
+- [PA: Product and Presentation](/pa)
 ## Artefacts Checklist 
 - The artefacts checklist is available at: https://docs.google.com/spreadsheets/d/1tN6Lq2ZdwiwUYG9Z20Z2afgyaBNBr7nw9wL6fYGAXd0/edit?usp=sharing 
 
